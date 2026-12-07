@@ -1,0 +1,128 @@
+using UnityEngine;
+using System.Collections;
+
+public class PlayerHealth : MonoBehaviour
+{
+    public int maxHealth = 3;
+    private int currentHealth;
+
+    public HeartUI heartUI;
+
+    private bool isDead = false;
+    private bool isInvincible = false;
+
+    private PlayerMovement movement;
+    private Animator anim;
+    private Rigidbody2D rb;
+
+    [Header("Effect")]
+    public float invincibleTime = 1f;
+
+    void Awake()
+    {
+        movement = GetComponent<PlayerMovement>();
+        anim = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    void Start()
+    {
+        currentHealth = maxHealth;
+
+        if (heartUI != null)
+            heartUI.UpdateHearts(currentHealth);
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (isDead || isInvincible) return;
+
+        currentHealth -= damage;
+
+        if (currentHealth < 0)
+            currentHealth = 0;
+
+        if (heartUI != null)
+            heartUI.UpdateHearts(currentHealth);
+
+        if (anim != null)
+            anim.SetTrigger("Hit");
+
+        if (SoundManager.instance != null)
+            SoundManager.instance.PlaySound(SoundManager.instance.hitSound);
+
+        if (currentHealth <= 0)
+        {
+            StartCoroutine(Die());
+        }
+        else
+        {
+            StartCoroutine(Invincible());
+        }
+    }
+
+    IEnumerator Invincible()
+    {
+        isInvincible = true;
+
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+
+        for (int i = 0; i < 5; i++)
+        {
+            sr.enabled = false;
+            yield return new WaitForSeconds(0.1f);
+            sr.enabled = true;
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        isInvincible = false;
+    }
+
+    IEnumerator Die()
+    {
+        isDead = true;
+
+        // stop control
+        if (movement != null)
+            movement.enabled = false;
+
+        if (rb != null)
+            rb.linearVelocity = Vector2.zero;
+
+        // animasi mati
+        if (anim != null)
+            anim.SetTrigger("Die");
+
+        yield return new WaitForSeconds(1.5f);
+
+        if (GameOverUI.instance != null)
+        {
+            GameOverUI.instance.Show(this);
+        }
+    }
+
+    public void RespawnFromGameOver()
+    {
+        // teleport ke checkpoint
+        if (GameManager.instance != null)
+        {
+            GameManager.instance.RespawnPlayer(gameObject);
+        }
+
+        // reset health
+        currentHealth = maxHealth;
+
+        if (heartUI != null)
+            heartUI.UpdateHearts(currentHealth);
+
+        isDead = false;
+
+        // reset velocity
+        if (rb != null)
+            rb.linearVelocity = Vector2.zero;
+
+        // aktifkan control lagi
+        if (movement != null)
+            movement.enabled = true;
+    }
+}

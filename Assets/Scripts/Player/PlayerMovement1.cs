@@ -1,0 +1,34 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody2D))]
+public class PlayerMovement : MonoBehaviour
+{
+    public float moveSpeed = 5f;
+    public float runSpeedMultiplier = 1.5f;
+    private Rigidbody2D rb;
+    private Animator anim;
+    private Vector2 moveInput;
+    private bool isRunning;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
+    }
+
+    void Update()
+    {
+        moveInput = new Vector2(
+            Input.GetAxisRaw("Horizontal"),
+            Input.GetAxisRaw("Vertical")
+        ).normalized;
+        isRunning = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+        anim.SetFloat("Speed", moveInput.magnitude * (isRunning ? runSpeedMultiplier : 1f));
+    }
+
+    void FixedUpdate()
+    {
+        float currentSpeed = isRunning ? moveSpeed * runSpeedMultiplier : moveSpeed;
+        rb.linearVelocity = moveInput * currentSpeed;
+    }
+}
