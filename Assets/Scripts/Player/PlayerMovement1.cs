@@ -31,4 +31,9 @@ public class PlayerMovement : MonoBehaviour
         float currentSpeed = isRunning ? moveSpeed * runSpeedMultiplier : moveSpeed;
         rb.linearVelocity = moveInput * currentSpeed;
     }
+
+    public void IncreaseMoveSpeed(float amount)
+    {
+        moveSpeed += Mathf.Max(0f, amount);
+    }
 }

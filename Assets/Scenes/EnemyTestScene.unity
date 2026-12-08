@@ -937,6 +937,7 @@ GameObject:
   - component: {fileID: 1735356098}
   - component: {fileID: 1735356097}
   - component: {fileID: 1735356096}
+  - component: {fileID: 1735356103}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -990,6 +991,58 @@ MonoBehaviour:
   attackInterval: 0.5
   projectileSpeed: 10
   projectileLifetime: 3
+--- !u!114 &1735356103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735356094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c8abf9a47244f0da75f14d526077578, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::PowerUpManager
+  regularEnemyDropChance: 30
+  boxSprite: {fileID: 0}
+  boxScale: {x: 1, y: 1, z: 1}
+  boxPickupRadius: 0.6
+  moveSpeedIncrease: 1
+  attackIntervalReduction: 0.1
+  projectileSpeedIncrease: 2
+  projectileDamageIncrease: 1
+  healthIncreaseAmount: 1
+  shieldMaxOrbs: 5
+  shieldDamage: 1
+  shieldOrbitRadius: 1.2
+  shieldOrbitSpeed: 100
+  shieldOrbScale: 0.35
+  shieldOrbHitRadius: 0.25
+  shieldSprite: {fileID: 0}
+  selectionPanelSprite: {fileID: 0}
+  powerUpCardSprite: {fileID: 0}
+  projectileCardSprite: {fileID: 0}
+  powerUpIcons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  projectileIcons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  cardFont: {fileID: 0}
+  panelColor: {r: 0.06, g: 0.08, b: 0.14, a: 0.96}
+  cardTextColor: {r: 1, g: 1, b: 1, a: 1}
+  powerUpCardColor: {r: 0.14, g: 0.22, b: 0.34, a: 1}
+  projectileCardColor: {r: 0.28, g: 0.16, b: 0.34, a: 1}
+  selectionPanelSize: {x: 1100, y: 470}
+  choiceCardSize: {x: 285, y: 300}
 --- !u!61 &1735356099
 BoxCollider2D:
   m_ObjectHideFlags: 0

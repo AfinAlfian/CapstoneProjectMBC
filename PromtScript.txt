@@ -1,0 +1,14 @@
+aku ingin saat enemy selain boss berpeluang drop box yang berisi 3 pilihan power up dan boss akan drop box yang berisi pilihan 2 jenis proyektil. tampilan pilihan berbentuk kartu. tampilan box, pilihan power up, pilihan jenis proyektil, proyektil, dan shield dapat diubah. 
+ 
+List power up:
+- Kecepatan Gerak (kecepatan meningkat sesuai dengan yang ditentukan/dapat diubah di inspector)
+- Jeda tembakan (jeda tembakan berkurang sesuai dengan yang ditentukan/dapat diubah di inspector)
+- Kecepatan proyektil (kecepatan meningkat sesuai dengan yang ditentukan/dapat diubah di inspector)
+- damage proyektil (damage meningkat sesuai dengan yang ditentukan/dapat diubah di inspector)
+- Shield, terdapat 5 objek yang mengelilingi player (jika terkena musuh musuh akan terkena dmg yang ditentukan/dapat diubah di inspector dan objek tersebut hilang)
+
+List jenis proyektil:
+- Shotgun: menembakkan 5 objek sekaligus dalam Jarak dekat (damage awal, kecepatan, dan Jarak dapat diatur di inspector)
+- Triple Barrel: menembakkan 3 objek berjejer sekaligus (damage awal, kecepatan dan jarak dapat diatur di inspector)
+- Laser: menembakkan laser dengan dmg konstan, laser terus menyala
+- Boomerang: melemparkan objek yang dapat Kembali ke player (damage awal, kecepatan, dan Jarak kembalinya dapat diatur di inspector)

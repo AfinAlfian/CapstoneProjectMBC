@@ -61,6 +61,17 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void IncreaseMaxHealth(int amount)
+    {
+        if (isDead || amount <= 0)
+            return;
+
+        maxHealth += amount;
+        currentHealth += amount;
+        if (heartUI != null)
+            heartUI.UpdateHearts(currentHealth);
+    }
+
     IEnumerator Invincible()
     {
         isInvincible = true;

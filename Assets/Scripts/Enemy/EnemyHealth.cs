@@ -107,6 +107,12 @@ public class EnemyHealth : MonoBehaviour
         if (rb != null)
             rb.linearVelocity = Vector2.zero;
 
+        PowerUpManager powerUpManager = PowerUpManager.Instance;
+        if (powerUpManager == null)
+            Debug.LogWarning("No PowerUpManager is present; this enemy cannot drop a reward.", this);
+        else
+            powerUpManager.DropFromEnemy(transform.position, GetComponent<EnemyBossAttack>() != null);
+
         OnDeath?.Invoke();
         OnDeathHook();
 
@@ -142,11 +148,20 @@ public class EnemyHealth : MonoBehaviour
         if (projectile == null)
             return;
 
+        HandlePlayerProjectile(projectile);
+    }
+
+    public void HandlePlayerProjectile(PlayerProjectile projectile)
+    {
+        if (!detectPlayerProjectiles || isDead || projectile == null || !projectile.TryRegisterHit())
+            return;
+
         EntityId projectileId = projectile.GetEntityId();
         if (!processedProjectiles.Add(projectileId))
             return;
 
-        TakeDamage(playerProjectileDamage);
+        int damage = projectile.Damage > 0 ? projectile.Damage : playerProjectileDamage;
+        TakeDamage(damage);
     }
 
     // Hook opsional untuk subclass jika ingin custom behavior tanpa mengubah logika inti

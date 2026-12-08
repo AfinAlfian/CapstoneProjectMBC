@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 266073366}
   - component: {fileID: 266073365}
   - component: {fileID: 266073367}
+  - component: {fileID: 266073368}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -336,6 +337,58 @@ MonoBehaviour:
   attackInterval: 0.5
   projectileSpeed: 20
   projectileLifetime: 3
+--- !u!114 &266073368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 266073359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c8abf9a47244f0da75f14d526077578, type: 3}
+  m_Name: ""
+  m_EditorClassIdentifier: Assembly-CSharp::PowerUpManager
+  regularEnemyDropChance: 30
+  boxSprite: {fileID: 0}
+  boxScale: {x: 1, y: 1, z: 1}
+  boxPickupRadius: 0.6
+  moveSpeedIncrease: 1
+  attackIntervalReduction: 0.1
+  projectileSpeedIncrease: 2
+  projectileDamageIncrease: 1
+  healthIncreaseAmount: 1
+  shieldMaxOrbs: 5
+  shieldDamage: 1
+  shieldOrbitRadius: 1.2
+  shieldOrbitSpeed: 100
+  shieldOrbScale: 0.35
+  shieldOrbHitRadius: 0.25
+  shieldSprite: {fileID: 0}
+  selectionPanelSprite: {fileID: 0}
+  powerUpCardSprite: {fileID: 0}
+  projectileCardSprite: {fileID: 0}
+  powerUpIcons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  projectileIcons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  cardFont: {fileID: 0}
+  panelColor: {r: 0.06, g: 0.08, b: 0.14, a: 0.96}
+  cardTextColor: {r: 1, g: 1, b: 1, a: 1}
+  powerUpCardColor: {r: 0.14, g: 0.22, b: 0.34, a: 1}
+  projectileCardColor: {r: 0.28, g: 0.16, b: 0.34, a: 1}
+  selectionPanelSize: {x: 1100, y: 470}
+  choiceCardSize: {x: 285, y: 300}
 --- !u!1 &363643063
 GameObject:
   m_ObjectHideFlags: 0
@@ -691,6 +744,63 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!1001 &572026030
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1891651004919651908, guid: c87709ca81aad6e488555319845446a6, type: 3}
+      propertyPath: m_Name
+      value: enemyRanged
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105509597712244512, guid: c87709ca81aad6e488555319845446a6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.4402342
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105509597712244512, guid: c87709ca81aad6e488555319845446a6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.294325
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105509597712244512, guid: c87709ca81aad6e488555319845446a6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105509597712244512, guid: c87709ca81aad6e488555319845446a6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105509597712244512, guid: c87709ca81aad6e488555319845446a6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105509597712244512, guid: c87709ca81aad6e488555319845446a6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105509597712244512, guid: c87709ca81aad6e488555319845446a6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105509597712244512, guid: c87709ca81aad6e488555319845446a6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105509597712244512, guid: c87709ca81aad6e488555319845446a6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5105509597712244512, guid: c87709ca81aad6e488555319845446a6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c87709ca81aad6e488555319845446a6, type: 3}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1096,3 +1206,4 @@ SceneRoots:
   - {fileID: 1694413029}
   - {fileID: 7171255280857132901}
   - {fileID: 1523210151}
+  - {fileID: 572026030}
