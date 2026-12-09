@@ -90,6 +90,12 @@ public class EnemyHealth : MonoBehaviour
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
+    public void InitializeSpawnHealth(int spawnMaxHealth)
+    {
+        maxHealth = Mathf.Max(1, spawnMaxHealth);
+        currentHealth = maxHealth;
+    }
+
     private void Die()
     {
         if (isDead)

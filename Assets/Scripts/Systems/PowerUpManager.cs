@@ -34,7 +34,6 @@ public class PowerUpManager : MonoBehaviour
         ProjectileType.TripleBarrel,
         ProjectileType.Laser,
         ProjectileType.Boomerang,
-        ProjectileType.CircleShot,
         ProjectileType.HalfCircleShot
     };
 
@@ -69,7 +68,7 @@ public class PowerUpManager : MonoBehaviour
     public Sprite powerUpCardSprite;
     public Sprite projectileCardSprite;
     public Sprite[] powerUpIcons = new Sprite[6];
-    public Sprite[] projectileIcons = new Sprite[6];
+    public Sprite[] projectileIcons = new Sprite[5];
     public Font cardFont;
     public Color panelColor = new Color(0.06f, 0.08f, 0.14f, 0.96f);
     public Color cardTextColor = Color.white;
@@ -517,7 +516,6 @@ public class PowerUpManager : MonoBehaviour
             case ProjectileType.TripleBarrel: return "Triple Barrel";
             case ProjectileType.Laser: return "Laser";
             case ProjectileType.Boomerang: return "Boomerang";
-            case ProjectileType.CircleShot: return "Circle Shot 360°";
             case ProjectileType.HalfCircleShot: return "Half-Circle Shot 180°";
             default: return type.ToString();
         }
@@ -531,7 +529,6 @@ public class PowerUpManager : MonoBehaviour
             case ProjectileType.TripleBarrel: return "Menembakkan 3 proyektil sejajar sekaligus.";
             case ProjectileType.Laser: return "Laser terus menyala dan memberi damage berkala.";
             case ProjectileType.Boomerang: return "Proyektil melaju lalu kembali ke player.";
-            case ProjectileType.CircleShot: return "Menembakkan proyektil ke seluruh arah 360°.";
             case ProjectileType.HalfCircleShot: return "Menembakkan proyektil ke arah depan dalam 180°.";
             default: return string.Empty;
         }

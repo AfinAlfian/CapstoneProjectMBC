@@ -7,7 +7,6 @@ public enum ProjectileType
     TripleBarrel,
     Laser,
     Boomerang,
-    CircleShot,
     HalfCircleShot
 }
 
@@ -26,7 +25,6 @@ public class PlayerAttack : MonoBehaviour
     public Sprite shotgunProjectileSprite;
     public Sprite tripleBarrelProjectileSprite;
     public Sprite boomerangSprite;
-    public Sprite circleShotProjectileSprite;
     public Sprite halfCircleShotProjectileSprite;
 
     [Header("Shotgun")]
@@ -55,12 +53,6 @@ public class PlayerAttack : MonoBehaviour
     [Min(1)] public int boomerangDamage = 1;
     [Min(0.1f)] public float boomerangSpeed = 10f;
     [Min(0.1f)] public float boomerangDistance = 5f;
-
-    [Header("Circle Shot")]
-    [Min(1)] public int circleShotProjectileCount = 16;
-    [Min(1)] public int circleShotDamage = 1;
-    [Min(0.1f)] public float circleShotSpeed = 10f;
-    [Min(0.1f)] public float circleShotRange = 7f;
 
     [Header("Half-Circle Shot")]
     [Min(1)] public int halfCircleProjectileCount = 11;
@@ -233,19 +225,6 @@ public class PlayerAttack : MonoBehaviour
 
             case ProjectileType.Boomerang:
                 FireBoomerang(spawnPoint.position, direction);
-                break;
-
-            case ProjectileType.CircleShot:
-                ProjectilePatterns.FireCircle(
-                    projectilePrefab,
-                    spawnPoint.position,
-                    direction,
-                    circleShotProjectileCount,
-                    GetSpeed(circleShotSpeed),
-                    circleShotRange,
-                    GetDamage(circleShotDamage),
-                    circleShotProjectileSprite
-                );
                 break;
 
             case ProjectileType.HalfCircleShot:

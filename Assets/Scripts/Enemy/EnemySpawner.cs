@@ -14,13 +14,25 @@ public class EnemySpawner : MonoBehaviour
     [Tooltip("Jika aktif, musuh pertama langsung muncul saat Start tanpa menunggu interval pertama.")]
     public bool spawnImmediatelyOnStart = false;
 
+    [Header("Difficulty Scaling")]
+    [Tooltip("Setiap interval ini, enemy baru mendapat peningkatan statistik.")]
+    [Min(1f)] public float difficultyIncreaseInterval = 60f;
+    [Min(0)] public int maxDifficultyLevel = 10;
+    [Min(0)] public int healthIncreasePerLevel = 1;
+    [Min(0)] public int damageIncreasePerLevel = 1;
+    [Min(0f)] public float moveSpeedIncreasePerLevel = 0.25f;
+
     [Header("Boss Spawn (Timer Trigger)")]
-    [Tooltip("Prefab Enemy_Boss yang akan dimunculkan satu kali saat timer habis.")]
+    [Tooltip("Prefab Enemy_Boss yang akan dimunculkan saat timer habis.")]
     public GameObject bossPrefab;
     [Tooltip("Titik spawn khusus Boss. Jika kosong, akan memilih acak dari spawnPoints.")]
     public Transform bossSpawnPoint;
     [Tooltip("Waktu hitung mundur dalam detik sebelum Boss muncul (misal 30 atau 60 detik).")]
     [Min(0f)] public float bossSpawnTime = 30f;
+    [Tooltip("Jumlah total kemunculan Boss. Boss berikutnya menunggu Boss aktif dikalahkan.")]
+    [Min(0)] public int maxBossSpawns = 1;
+    [Tooltip("Waktu tunggu sebelum Boss berikutnya muncul setelah Boss sebelumnya dikalahkan.")]
+    [Min(0f)] public float bossRespawnInterval = 30f;
     [Tooltip("Jika aktif, spawn musuh biasa akan berhenti otomatis begitu Boss muncul.")]
     public bool stopRegularSpawnOnBoss = true;
 
@@ -32,7 +44,8 @@ public class EnemySpawner : MonoBehaviour
     private readonly List<GameObject> activeRegularEnemies = new List<GameObject>();
     private float nextRegularSpawnTime;
     private float bossTimerRemaining;
-    private bool bossSpawned;
+    private int bossSpawnCount;
+    private bool bossActive;
     private GameObject spawnedBoss;
 
     public int ActiveRegularEnemyCount
@@ -44,7 +57,8 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    public bool HasBossSpawned => bossSpawned;
+    public bool HasBossSpawned => bossSpawnCount > 0;
+    public int BossSpawnCount => bossSpawnCount;
     public float BossSpawnTimeRemaining => Mathf.Max(0f, bossTimerRemaining);
     public GameObject SpawnedBoss => spawnedBoss;
 
@@ -62,7 +76,14 @@ public class EnemySpawner : MonoBehaviour
 
     private void UpdateBossTimer()
     {
-        if (bossSpawned || bossPrefab == null)
+        if (bossActive && spawnedBoss == null)
+        {
+            bossActive = false;
+            if (bossSpawnCount < Mathf.Max(0, maxBossSpawns))
+                bossTimerRemaining = Mathf.Max(0f, bossRespawnInterval);
+        }
+
+        if (bossActive || bossPrefab == null || bossSpawnCount >= Mathf.Max(0, maxBossSpawns))
             return;
 
         bossTimerRemaining -= Time.deltaTime;
@@ -75,7 +96,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void UpdateRegularSpawn()
     {
-        if (bossSpawned && stopRegularSpawnOnBoss)
+        if (HasBossSpawned && stopRegularSpawnOnBoss)
             return;
 
         if (Time.time < nextRegularSpawnTime)
@@ -102,6 +123,7 @@ public class EnemySpawner : MonoBehaviour
         Quaternion spawnRot = point != null ? point.rotation : Quaternion.identity;
 
         GameObject enemy = Instantiate(prefab, spawnPos, spawnRot);
+        ApplyDifficulty(enemy);
         activeRegularEnemies.Add(enemy);
         OnEnemySpawned?.Invoke(enemy);
         return enemy;
@@ -109,20 +131,23 @@ public class EnemySpawner : MonoBehaviour
 
     public GameObject SpawnBoss()
     {
-        if (bossSpawned || bossPrefab == null)
+        if (bossActive || bossPrefab == null || bossSpawnCount >= Mathf.Max(0, maxBossSpawns))
             return null;
-
-        bossSpawned = true;
 
         Transform point = bossSpawnPoint != null ? bossSpawnPoint : GetRandomValidSpawnPoint(spawnPoints);
         Vector3 spawnPos = point != null ? point.position : transform.position;
         Quaternion spawnRot = point != null ? point.rotation : Quaternion.identity;
 
         spawnedBoss = Instantiate(bossPrefab, spawnPos, spawnRot);
+        ApplyDifficulty(spawnedBoss);
+        bossSpawnCount++;
+        bossActive = true;
 
         EnemyHealth bossHealth = spawnedBoss.GetComponent<EnemyHealth>();
         if (bossHealth != null)
             bossHealth.OnDeath.AddListener(HandleBossDeath);
+        else
+            Debug.LogWarning("The boss prefab should have an EnemyHealth component to track its defeat.", spawnedBoss);
 
         OnBossSpawned?.Invoke(spawnedBoss);
         return spawnedBoss;
@@ -130,7 +155,61 @@ public class EnemySpawner : MonoBehaviour
 
     private void HandleBossDeath()
     {
+        bossActive = false;
+        if (bossSpawnCount < Mathf.Max(0, maxBossSpawns))
+            bossTimerRemaining = Mathf.Max(0f, bossRespawnInterval);
+
         OnBossDefeated?.Invoke();
+    }
+
+    private void ApplyDifficulty(GameObject enemy)
+    {
+        if (enemy == null)
+            return;
+
+        int level = Mathf.Min(
+            Mathf.FloorToInt(Time.timeSinceLevelLoad / Mathf.Max(1f, difficultyIncreaseInterval)),
+            Mathf.Max(0, maxDifficultyLevel)
+        );
+        if (level <= 0)
+            return;
+
+        EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+        if (health != null)
+        {
+            health.InitializeSpawnHealth(
+                AddPerLevel(health.MaxHealth, healthIncreasePerLevel, level)
+            );
+        }
+
+        EnemyMovement movement = enemy.GetComponent<EnemyMovement>();
+        if (movement != null)
+            movement.moveSpeed += moveSpeedIncreasePerLevel * level;
+
+        Enemy contactDamage = enemy.GetComponent<Enemy>();
+        if (contactDamage != null)
+            contactDamage.damage = AddPerLevel(contactDamage.damage, damageIncreasePerLevel, level);
+
+        EnemyMeleeAttack meleeAttack = enemy.GetComponent<EnemyMeleeAttack>();
+        if (meleeAttack != null)
+            meleeAttack.meleeDamage = AddPerLevel(meleeAttack.meleeDamage, damageIncreasePerLevel, level);
+
+        EnemyRangedAttack rangedAttack = enemy.GetComponent<EnemyRangedAttack>();
+        if (rangedAttack != null)
+            rangedAttack.projectileDamage = AddPerLevel(rangedAttack.projectileDamage, damageIncreasePerLevel, level);
+
+        EnemyBossAttack bossAttack = enemy.GetComponent<EnemyBossAttack>();
+        if (bossAttack != null)
+        {
+            bossAttack.meleeDamage = AddPerLevel(bossAttack.meleeDamage, damageIncreasePerLevel, level);
+            bossAttack.projectileDamage = AddPerLevel(bossAttack.projectileDamage, damageIncreasePerLevel, level);
+        }
+    }
+
+    private int AddPerLevel(int baseValue, int increase, int level)
+    {
+        long scaledValue = (long)baseValue + (long)increase * level;
+        return (int)System.Math.Min(int.MaxValue, System.Math.Max(1L, scaledValue));
     }
 
     private void CleanupActiveEnemies()

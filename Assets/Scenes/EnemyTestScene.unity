@@ -1035,7 +1035,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
   cardFont: {fileID: 0}
   panelColor: {r: 0.06, g: 0.08, b: 0.14, a: 0.96}
   cardTextColor: {r: 1, g: 1, b: 1, a: 1}

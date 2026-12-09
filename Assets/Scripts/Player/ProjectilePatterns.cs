@@ -58,27 +58,6 @@ public static class ProjectilePatterns
         }
     }
 
-    public static void FireCircle(
-        GameObject prefab,
-        Vector3 position,
-        Vector2 startingDirection,
-        int projectileCount,
-        float speed,
-        float range,
-        int damage,
-        Sprite sprite)
-    {
-        int count = Mathf.Max(1, projectileCount);
-        float startAngle = Mathf.Atan2(startingDirection.y, startingDirection.x) * Mathf.Rad2Deg;
-        float stepAngle = 360f / count;
-
-        for (int i = 0; i < count; i++)
-        {
-            Vector2 direction = Rotate(Vector2.right, startAngle + stepAngle * i);
-            Spawn(prefab, position, direction, speed, GetLifetime(range, speed), damage, sprite);
-        }
-    }
-
     private static void Spawn(
         GameObject prefab,
         Vector3 position,

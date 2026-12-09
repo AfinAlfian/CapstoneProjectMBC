@@ -29,7 +29,8 @@ public class PlayerProjectile : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer != null)
         {
-            spriteRenderer.sprite = CreateDefaultSprite();
+            if (spriteRenderer.sprite == null)
+                spriteRenderer.sprite = CreateDefaultSprite();
             spriteRenderer.sortingOrder = 20;
         }
     }
@@ -59,6 +60,9 @@ public class PlayerProjectile : MonoBehaviour
 
     private void HandleHit(GameObject other, Collider2D hitCollider)
     {
+        if (hitCollider.GetComponentInParent<PlayerProjectile>() != null)
+            return;
+
         if (other.CompareTag("Player") || hitCollider.CompareTag("Player"))
             return;
 
