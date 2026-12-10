@@ -21,7 +21,7 @@ public abstract class EnemyAttackBase : MonoBehaviour
         if (health != null && health.IsDead)
             return false;
 
-        return movement != null && movement.HasTarget;
+        return movement != null && movement.IsWithinChaseRange;
     }
 
     protected void NotifyAttack()

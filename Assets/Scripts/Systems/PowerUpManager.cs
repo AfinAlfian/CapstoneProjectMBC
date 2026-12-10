@@ -7,12 +7,10 @@ using UnityEngine.UI;
 
 public enum PowerUpChoice
 {
-    MoveSpeed,
-    FireRate,
-    ProjectileSpeed,
-    ProjectileDamage,
-    Shield,
-    Health
+    MovementSpeed,
+    AttackSpeed,
+    DamageIncrease,
+    HPIncrease
 }
 
 public class PowerUpManager : MonoBehaviour
@@ -20,26 +18,16 @@ public class PowerUpManager : MonoBehaviour
     private static Sprite defaultBoxSprite;
     private static readonly PowerUpChoice[] PowerUpChoices =
     {
-        PowerUpChoice.MoveSpeed,
-        PowerUpChoice.FireRate,
-        PowerUpChoice.ProjectileSpeed,
-        PowerUpChoice.ProjectileDamage,
-        PowerUpChoice.Shield,
-        PowerUpChoice.Health
-    };
-
-    private static readonly ProjectileType[] ProjectileChoices =
-    {
-        ProjectileType.Shotgun,
-        ProjectileType.TripleBarrel,
-        ProjectileType.Laser,
-        ProjectileType.Boomerang,
-        ProjectileType.HalfCircleShot
+        PowerUpChoice.MovementSpeed,
+        PowerUpChoice.AttackSpeed,
+        PowerUpChoice.DamageIncrease,
+        PowerUpChoice.HPIncrease
     };
 
     public static PowerUpManager Instance { get; private set; }
 
     [Header("Enemy Drops")]
+    public bool allowEnemyRewardDrops = true;
     [Range(0f, 100f)] public float regularEnemyDropChance = 30f;
     public Sprite boxSprite;
     public Vector3 boxScale = Vector3.one;
@@ -47,40 +35,32 @@ public class PowerUpManager : MonoBehaviour
 
     [Header("Power-up Values")]
     [Min(0f)] public float moveSpeedIncrease = 1f;
-    [Min(0f)] public float attackIntervalReduction = 0.1f;
-    [Min(0f)] public float projectileSpeedIncrease = 2f;
-    [Min(0)] public int projectileDamageIncrease = 1;
+    [Min(0f)] public float attackSpeedIncrease = 0.2f;
+    [Min(0)] public int meleeDamageIncrease = 1;
     [FormerlySerializedAs("healthRestoreAmount")]
     [Min(1)]
     public int healthIncreaseAmount = 1;
 
-    [Header("Shield Settings")]
-    [Min(1)] public int shieldMaxOrbs = 5;
-    [Min(1)] public int shieldDamage = 1;
-    [Min(0.1f)] public float shieldOrbitRadius = 1.2f;
-    public float shieldOrbitSpeed = 100f;
-    [Min(0.1f)] public float shieldOrbScale = 0.35f;
-    [Min(0.05f)] public float shieldOrbHitRadius = 0.25f;
-    public Sprite shieldSprite;
-
     [Header("Card Artwork")]
     public Sprite selectionPanelSprite;
     public Sprite powerUpCardSprite;
-    public Sprite projectileCardSprite;
-    public Sprite[] powerUpIcons = new Sprite[6];
-    public Sprite[] projectileIcons = new Sprite[5];
+    public Sprite[] powerUpIcons = new Sprite[4];
     public Font cardFont;
     public Color panelColor = new Color(0.06f, 0.08f, 0.14f, 0.96f);
     public Color cardTextColor = Color.white;
     public Color powerUpCardColor = new Color(0.14f, 0.22f, 0.34f, 1f);
-    public Color projectileCardColor = new Color(0.28f, 0.16f, 0.34f, 1f);
     public Vector2 selectionPanelSize = new Vector2(1100f, 470f);
     public Vector2 choiceCardSize = new Vector2(285f, 300f);
 
     private PowerUpDrop activeDrop;
     private GameObject selectionCanvas;
+    private GameObject inventoryCanvas;
     private GameObject createdEventSystem;
+    private readonly List<PowerUpChoice> ownedPowerUps = new List<PowerUpChoice>();
+    private Action selectionCompletedCallback;
     private float previousTimeScale = 1f;
+
+    public IReadOnlyList<PowerUpChoice> OwnedPowerUps => ownedPowerUps;
 
     private void Awake()
     {
@@ -96,12 +76,15 @@ public class PowerUpManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        bool wasSelecting = selectionCanvas != null;
         if (selectionCanvas != null)
             Destroy(selectionCanvas);
+        if (inventoryCanvas != null)
+            Destroy(inventoryCanvas);
         if (createdEventSystem != null)
             Destroy(createdEventSystem);
 
-        if (activeDrop != null)
+        if (wasSelecting)
             Time.timeScale = previousTimeScale;
         if (Instance == this)
             Instance = null;
@@ -109,10 +92,13 @@ public class PowerUpManager : MonoBehaviour
 
     public void DropFromEnemy(Vector3 position, bool isBoss)
     {
+        if (!allowEnemyRewardDrops)
+            return;
+
         if (!isBoss && UnityEngine.Random.Range(0f, 100f) >= Mathf.Clamp(regularEnemyDropChance, 0f, 100f))
             return;
 
-        GameObject box = new GameObject(isBoss ? "Boss Projectile Reward Box" : "Power-up Reward Box");
+        GameObject box = new GameObject(isBoss ? "Boss Power-up Reward Box" : "Power-up Reward Box");
         box.transform.position = position;
         box.transform.localScale = boxScale;
 
@@ -125,15 +111,29 @@ public class PowerUpManager : MonoBehaviour
         pickupCollider.radius = boxPickupRadius;
 
         PowerUpDrop drop = box.AddComponent<PowerUpDrop>();
-        drop.Initialize(this, isBoss);
+        drop.Initialize(this);
     }
 
-    public bool OpenChoice(PowerUpDrop drop, bool isBoss)
+    public bool OpenChoice(PowerUpDrop drop)
     {
-        if (drop == null || selectionCanvas != null)
+        return OpenSelection(drop, null);
+    }
+
+    public bool OpenRoundChoice(Action onCompleted)
+    {
+        if (onCompleted == null)
+            return false;
+
+        return OpenSelection(null, onCompleted);
+    }
+
+    private bool OpenSelection(PowerUpDrop drop, Action onCompleted)
+    {
+        if (selectionCanvas != null || (drop == null && onCompleted == null))
             return false;
 
         activeDrop = drop;
+        selectionCompletedCallback = onCompleted;
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
 
@@ -142,7 +142,7 @@ public class PowerUpManager : MonoBehaviour
             uiManager.SetExitHUDButtonActive(false);
 
         EnsureEventSystem();
-        BuildSelectionUI(isBoss);
+        BuildSelectionUI();
         return true;
     }
 
@@ -162,7 +162,7 @@ public class PowerUpManager : MonoBehaviour
             EventSystem.current.gameObject.AddComponent<StandaloneInputModule>();
     }
 
-    private void BuildSelectionUI(bool isBoss)
+    private void BuildSelectionUI()
     {
         GameObject canvasObject = new GameObject(
             "Power-up Choice Canvas",
@@ -192,60 +192,229 @@ public class PowerUpManager : MonoBehaviour
         if (selectionPanelSprite != null)
             panel.color = Color.white;
 
-        string title = isBoss ? "PILIH JENIS PROYEKTIL" : "PILIH POWER UP";
+        string title = "PILIH POWER UP";
         CreateText(
             "Selection Title",
             panel.transform,
             title,
             34,
             TextAnchor.MiddleCenter,
-            new Vector2(0f, -24f),
+            new Vector2(0f, 190f),
             new Vector2(selectionPanelSize.x - 40f, 64f),
             true
         );
 
-        if (isBoss)
-            BuildProjectileCards(panel.transform);
-        else
-            BuildPowerUpCards(panel.transform);
+        BuildPowerUpCards(panel.transform);
 
         BuildDiscardButton(panel.transform);
     }
 
     private void BuildDiscardButton(Transform parent)
     {
+        CreateActionButton(
+            "Skip Reward Button",
+            "LEWATI",
+            parent,
+            new Vector2(-130f, -202f),
+            new Vector2(220f, 44f),
+            new Color(0.55f, 0.16f, 0.16f, 1f),
+            DiscardSelection);
+
+        CreateActionButton(
+            "Discard Owned Power-up Button",
+            "BUANG MILIK",
+            parent,
+            new Vector2(130f, -202f),
+            new Vector2(220f, 44f),
+            new Color(0.3f, 0.22f, 0.4f, 1f),
+            OpenOwnedPowerUpDiscard);
+    }
+
+    private void OpenOwnedPowerUpDiscard()
+    {
+        if (selectionCanvas == null || inventoryCanvas != null)
+            return;
+
+        inventoryCanvas = new GameObject(
+            "Owned Power-up Discard Canvas",
+            typeof(RectTransform),
+            typeof(Canvas),
+            typeof(CanvasScaler),
+            typeof(GraphicRaycaster));
+
+        Canvas canvas = inventoryCanvas.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 110;
+
+        CanvasScaler scaler = inventoryCanvas.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        Image backdrop = CreateImage("Owned Power-up Backdrop", inventoryCanvas.transform, null, new Color(0f, 0f, 0f, 0.55f));
+        backdrop.raycastTarget = true;
+        RectTransform backdropRect = backdrop.rectTransform;
+        backdropRect.anchorMin = Vector2.zero;
+        backdropRect.anchorMax = Vector2.one;
+        backdropRect.offsetMin = Vector2.zero;
+        backdropRect.offsetMax = Vector2.zero;
+
+        Image panel = CreateImage("Owned Power-up Panel", inventoryCanvas.transform, selectionPanelSprite, panelColor);
+        panel.raycastTarget = true;
+        RectTransform panelRect = panel.rectTransform;
+        panelRect.anchorMin = new Vector2(0.5f, 0.5f);
+        panelRect.anchorMax = new Vector2(0.5f, 0.5f);
+        panelRect.pivot = new Vector2(0.5f, 0.5f);
+        panelRect.anchoredPosition = Vector2.zero;
+        panelRect.sizeDelta = selectionPanelSize;
+        if (selectionPanelSprite != null)
+            panel.color = Color.white;
+
+        CreateText(
+            "Owned Power-up Title",
+            panel.transform,
+            "BUANG POWER UP",
+            34,
+            TextAnchor.MiddleCenter,
+            new Vector2(0f, 160f),
+            new Vector2(selectionPanelSize.x - 40f, 64f),
+            true);
+
+        int row = 0;
+        for (int i = 0; i < PowerUpChoices.Length; i++)
+        {
+            PowerUpChoice choice = PowerUpChoices[i];
+            int count = ownedPowerUps.FindAll(item => item == choice).Count;
+            if (count == 0)
+                continue;
+
+            string label = $"{GetPowerUpName(choice)} x{count}";
+            CreateActionButton(
+                label + " Discard Button",
+                label + " - " + GetPowerUpDescription(choice),
+                panel.transform,
+                new Vector2(0f, 95f - row * 68f),
+                new Vector2(selectionPanelSize.x - 100f, 56f),
+                powerUpCardColor,
+                () => RemoveOwnedPowerUp(choice));
+            row++;
+        }
+
+        if (row == 0)
+        {
+            CreateText(
+                "Empty Inventory Text",
+                panel.transform,
+                "Tidak ada power-up yang dimiliki.",
+                24,
+                TextAnchor.MiddleCenter,
+                new Vector2(0f, 5f),
+                new Vector2(selectionPanelSize.x - 80f, 60f),
+                false);
+        }
+
+        CreateActionButton(
+            "Return To Reward Button",
+            "KEMBALI",
+            panel.transform,
+            new Vector2(0f, -202f),
+            new Vector2(220f, 44f),
+            new Color(0.2f, 0.35f, 0.5f, 1f),
+            CloseOwnedPowerUpDiscard);
+    }
+
+    private void CreateActionButton(
+        string objectName,
+        string label,
+        Transform parent,
+        Vector2 position,
+        Vector2 size,
+        Color color,
+        Action onClick)
+    {
         GameObject buttonObject = new GameObject(
-            "Discard Button",
+            objectName,
             typeof(RectTransform),
             typeof(Image),
-            typeof(Button)
-        );
+            typeof(Button));
         RectTransform rect = buttonObject.GetComponent<RectTransform>();
         rect.SetParent(parent, false);
         rect.anchorMin = new Vector2(0.5f, 0.5f);
         rect.anchorMax = new Vector2(0.5f, 0.5f);
         rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = new Vector2(0f, -202f);
-        rect.sizeDelta = new Vector2(220f, 44f);
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
 
-        Image bg = buttonObject.GetComponent<Image>();
-        bg.color = new Color(0.55f, 0.16f, 0.16f, 1f);
+        Image background = buttonObject.GetComponent<Image>();
+        background.color = color;
 
         Button button = buttonObject.GetComponent<Button>();
-        button.targetGraphic = bg;
-        button.onClick.AddListener(DiscardSelection);
-        buttonObject.SetActive(true);
+        button.targetGraphic = background;
+        button.onClick.AddListener(() => onClick());
 
         CreateText(
-            "Discard Label",
+            "Button Label",
             buttonObject.transform,
-            "DISCARD",
-            22,
+            label,
+            20,
             TextAnchor.MiddleCenter,
             Vector2.zero,
-            new Vector2(200f, 40f),
-            true
-        );
+            size - new Vector2(16f, 4f),
+            true);
+    }
+
+    private void CloseOwnedPowerUpDiscard()
+    {
+        if (inventoryCanvas != null)
+            Destroy(inventoryCanvas);
+        inventoryCanvas = null;
+    }
+
+    private void RemoveOwnedPowerUp(PowerUpChoice choice)
+    {
+        if (!ownedPowerUps.Contains(choice))
+            return;
+
+        switch (choice)
+        {
+            case PowerUpChoice.MovementSpeed:
+                PlayerMovement movement = GetComponent<PlayerMovement>();
+                if (movement == null)
+                {
+                    Debug.LogError("Removing this power-up requires PlayerMovement on the player.", this);
+                    return;
+                }
+                movement.DecreaseMoveSpeed(moveSpeedIncrease);
+                break;
+
+            case PowerUpChoice.AttackSpeed:
+            case PowerUpChoice.DamageIncrease:
+                PlayerAttack attack = GetComponent<PlayerAttack>();
+                if (attack == null)
+                {
+                    Debug.LogError("Removing this power-up requires PlayerAttack on the player.", this);
+                    return;
+                }
+
+                if (choice == PowerUpChoice.AttackSpeed)
+                    attack.DowngradeAttackSpeed(attackSpeedIncrease);
+                else
+                    attack.DowngradeDamage(meleeDamageIncrease);
+                break;
+
+            case PowerUpChoice.HPIncrease:
+                PlayerHealth health = GetComponent<PlayerHealth>();
+                if (health == null)
+                {
+                    Debug.LogError("Removing this power-up requires PlayerHealth on the player.", this);
+                    return;
+                }
+                health.DecreaseMaxHealth(Mathf.Max(1, healthIncreaseAmount));
+                break;
+        }
+
+        ownedPowerUps.Remove(choice);
+        CloseOwnedPowerUpDiscard();
     }
 
     public void DiscardSelection()
@@ -256,9 +425,14 @@ public class PowerUpManager : MonoBehaviour
     public void ForceCloseSelection(bool restoreTimeScale = false)
     {
         activeDrop = null;
+        selectionCompletedCallback = null;
         if (selectionCanvas != null)
             Destroy(selectionCanvas);
         selectionCanvas = null;
+
+        if (inventoryCanvas != null)
+            Destroy(inventoryCanvas);
+        inventoryCanvas = null;
 
         if (createdEventSystem != null)
             Destroy(createdEventSystem);
@@ -284,26 +458,6 @@ public class PowerUpManager : MonoBehaviour
                 GetPowerUpName(choice),
                 GetPowerUpDescription(choice),
                 () => SelectPowerUp(choice)
-            );
-        }
-    }
-
-    private void BuildProjectileCards(Transform parent)
-    {
-        ProjectileType[] choices = PickRandom(ProjectileChoices, 2);
-        for (int i = 0; i < choices.Length; i++)
-        {
-            ProjectileType choice = choices[i];
-            CreateChoiceCard(
-                parent,
-                i,
-                choices.Length,
-                projectileCardSprite,
-                projectileCardColor,
-                GetProjectileIcon(choice),
-                GetProjectileName(choice),
-                GetProjectileDescription(choice),
-                () => SelectProjectile(choice)
             );
         }
     }
@@ -425,7 +579,7 @@ public class PowerUpManager : MonoBehaviour
         bool applied;
         switch (choice)
         {
-            case PowerUpChoice.MoveSpeed:
+            case PowerUpChoice.MovementSpeed:
                 PlayerMovement movement = GetComponent<PlayerMovement>();
                 if (movement == null)
                 {
@@ -436,43 +590,23 @@ public class PowerUpManager : MonoBehaviour
                 applied = true;
                 break;
 
-            case PowerUpChoice.FireRate:
-            case PowerUpChoice.ProjectileSpeed:
-            case PowerUpChoice.ProjectileDamage:
+            case PowerUpChoice.AttackSpeed:
+            case PowerUpChoice.DamageIncrease:
                 PlayerAttack attack = GetComponent<PlayerAttack>();
                 if (attack == null)
                 {
-                    Debug.LogError("Power-up selection requires PlayerAttack on the player.", this);
+                    Debug.LogError("Melee power-up selection requires PlayerAttack on the player.", this);
                     return;
                 }
 
-                if (choice == PowerUpChoice.FireRate)
-                    attack.UpgradeFireRate(attackIntervalReduction);
-                else if (choice == PowerUpChoice.ProjectileSpeed)
-                    attack.UpgradeProjectileSpeed(projectileSpeedIncrease);
+                if (choice == PowerUpChoice.AttackSpeed)
+                    attack.UpgradeAttackSpeed(attackSpeedIncrease);
                 else
-                    attack.UpgradeProjectileDamage(projectileDamageIncrease);
+                    attack.UpgradeDamage(meleeDamageIncrease);
                 applied = true;
                 break;
 
-            case PowerUpChoice.Shield:
-                PlayerShield shield = GetComponent<PlayerShield>();
-                if (shield == null)
-                    shield = gameObject.AddComponent<PlayerShield>();
-                shield.Configure(
-                    shieldMaxOrbs,
-                    shieldDamage,
-                    shieldOrbitRadius,
-                    shieldOrbitSpeed,
-                    shieldOrbScale,
-                    shieldOrbHitRadius,
-                    shieldSprite
-                );
-                shield.Refill();
-                applied = true;
-                break;
-
-            case PowerUpChoice.Health:
+            case PowerUpChoice.HPIncrease:
                 PlayerHealth health = GetComponent<PlayerHealth>();
                 if (health == null)
                 {
@@ -489,20 +623,10 @@ public class PowerUpManager : MonoBehaviour
         }
 
         if (applied)
-            FinishSelection();
-    }
-
-    private void SelectProjectile(ProjectileType choice)
-    {
-        PlayerAttack attack = GetComponent<PlayerAttack>();
-        if (attack == null)
         {
-            Debug.LogError("Projectile selection requires PlayerAttack on the player.", this);
-            return;
+            ownedPowerUps.Add(choice);
+            FinishSelection();
         }
-
-        attack.SetProjectileType(choice);
-        FinishSelection();
     }
 
     private void FinishSelection()
@@ -524,6 +648,9 @@ public class PowerUpManager : MonoBehaviour
             uiManager.SetExitHUDButtonActive(true);
 
         Time.timeScale = previousTimeScale;
+        Action completed = selectionCompletedCallback;
+        selectionCompletedCallback = null;
+        completed?.Invoke();
     }
 
     private Sprite GetPowerUpIcon(PowerUpChoice choice)
@@ -532,24 +659,14 @@ public class PowerUpManager : MonoBehaviour
         return powerUpIcons != null && index < powerUpIcons.Length ? powerUpIcons[index] : null;
     }
 
-    private Sprite GetProjectileIcon(ProjectileType type)
-    {
-        int index = (int)type - 1;
-        return projectileIcons != null && index >= 0 && index < projectileIcons.Length
-            ? projectileIcons[index]
-            : null;
-    }
-
     private string GetPowerUpName(PowerUpChoice choice)
     {
         switch (choice)
         {
-            case PowerUpChoice.MoveSpeed: return "Kecepatan Gerak";
-            case PowerUpChoice.FireRate: return "Jeda Tembakan";
-            case PowerUpChoice.ProjectileSpeed: return "Kecepatan Proyektil";
-            case PowerUpChoice.ProjectileDamage: return "Damage Proyektil";
-            case PowerUpChoice.Shield: return "Shield";
-            case PowerUpChoice.Health: return "Tambah Health";
+            case PowerUpChoice.MovementSpeed: return "Movement Speed";
+            case PowerUpChoice.AttackSpeed: return "Attack Speed";
+            case PowerUpChoice.DamageIncrease: return "Damage Increase";
+            case PowerUpChoice.HPIncrease: return "HP Increase";
             default: return choice.ToString();
         }
     }
@@ -558,46 +675,16 @@ public class PowerUpManager : MonoBehaviour
     {
         switch (choice)
         {
-            case PowerUpChoice.MoveSpeed:
+            case PowerUpChoice.MovementSpeed:
                 return "Kecepatan gerak +" + moveSpeedIncrease.ToString("0.##");
-            case PowerUpChoice.FireRate:
-                return "Jeda tembakan -" + attackIntervalReduction.ToString("0.##") + " detik";
-            case PowerUpChoice.ProjectileSpeed:
-                return "Kecepatan proyektil +" + projectileSpeedIncrease.ToString("0.##");
-            case PowerUpChoice.ProjectileDamage:
-                return "Damage proyektil +" + projectileDamageIncrease;
-            case PowerUpChoice.Shield:
-                return "Isi shield hingga " + Mathf.Max(1, shieldMaxOrbs) + " orb";
-            case PowerUpChoice.Health:
+            case PowerUpChoice.AttackSpeed:
+                return "Kecepatan serangan +" + attackSpeedIncrease.ToString("P0");
+            case PowerUpChoice.DamageIncrease:
+                return "Damage melee +" + meleeDamageIncrease;
+            case PowerUpChoice.HPIncrease:
                 return "Max health dan health +" + Mathf.Max(1, healthIncreaseAmount);
             default:
                 return string.Empty;
-        }
-    }
-
-    private string GetProjectileName(ProjectileType type)
-    {
-        switch (type)
-        {
-            case ProjectileType.Shotgun: return "Shotgun";
-            case ProjectileType.TripleBarrel: return "Triple Barrel";
-            case ProjectileType.Laser: return "Laser";
-            case ProjectileType.Boomerang: return "Boomerang";
-            case ProjectileType.HalfCircleShot: return "Half-Circle Shot 180°";
-            default: return type.ToString();
-        }
-    }
-
-    private string GetProjectileDescription(ProjectileType type)
-    {
-        switch (type)
-        {
-            case ProjectileType.Shotgun: return "Menembakkan 5 proyektil menyebar dengan jarak dekat.";
-            case ProjectileType.TripleBarrel: return "Menembakkan 3 proyektil sejajar sekaligus.";
-            case ProjectileType.Laser: return "Laser terus menyala dan memberi damage berkala.";
-            case ProjectileType.Boomerang: return "Proyektil melaju lalu kembali ke player.";
-            case ProjectileType.HalfCircleShot: return "Menembakkan proyektil ke arah depan dalam 180°.";
-            default: return string.Empty;
         }
     }
 

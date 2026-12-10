@@ -173,7 +173,6 @@ MonoBehaviour:
   damage: 1
   lifetime: 3
   ignoreOtherEnemies: 1
-  ignorePlayerProjectiles: 1
   OnHitPlayer:
     m_PersistentCalls:
       m_Calls: []

@@ -8,7 +8,6 @@ public class EnemyProjectile : MonoBehaviour
     [Min(1)] public int damage = 1;
     [Min(0.05f)] public float lifetime = 3f;
     public bool ignoreOtherEnemies = true;
-    public bool ignorePlayerProjectiles = true;
 
     [Header("Events (VFX / SFX Hooks)")]
     public UnityEvent OnHitPlayer;
@@ -63,9 +62,6 @@ public class EnemyProjectile : MonoBehaviour
         if (hitCollider.GetComponent<EnemyProjectile>() != null || hitObject.GetComponent<EnemyProjectile>() != null)
             return;
 
-        if (ignorePlayerProjectiles && (hitCollider.GetComponent<PlayerProjectile>() != null || hitObject.GetComponent<PlayerProjectile>() != null))
-            return;
-
         if (ignoreOtherEnemies && (hitObject.GetComponent<EnemyHealth>() != null || hitObject.CompareTag("Enemy")))
             return;
 
@@ -76,8 +72,11 @@ public class EnemyProjectile : MonoBehaviour
         if (playerHealth != null)
         {
             hasHit = true;
-            playerHealth.TakeDamage(damage);
-            OnHitPlayer?.Invoke();
+            if (!playerHealth.TryParryEnemyAttack(transform))
+            {
+                playerHealth.TakeDamage(damage);
+                OnHitPlayer?.Invoke();
+            }
             Destroy(gameObject);
             return;
         }

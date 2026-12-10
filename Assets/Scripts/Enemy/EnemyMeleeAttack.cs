@@ -70,7 +70,7 @@ public class EnemyMeleeAttack : EnemyAttackBase
 
     private void TryApplyMeleeDamage()
     {
-        if (movement == null || !movement.HasTarget)
+        if (movement == null || !movement.IsWithinChaseRange)
             return;
 
         if (movement.DistanceToTarget > meleeRange + hitRangeTolerance)
@@ -82,8 +82,11 @@ public class EnemyMeleeAttack : EnemyAttackBase
 
         if (playerHealth != null)
         {
-            playerHealth.TakeDamage(meleeDamage);
-            OnMeleeHit?.Invoke();
+            if (!playerHealth.TryParryEnemyAttack(transform))
+            {
+                playerHealth.TakeDamage(meleeDamage);
+                OnMeleeHit?.Invoke();
+            }
         }
     }
 

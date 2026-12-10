@@ -109,7 +109,7 @@ public class EnemyBossAttack : EnemyAttackBase
 
     private void TryApplyMeleeDamage()
     {
-        if (movement == null || !movement.HasTarget)
+        if (movement == null || !movement.IsWithinChaseRange)
             return;
 
         if (movement.DistanceToTarget > meleeRange + meleeHitTolerance)
@@ -121,8 +121,11 @@ public class EnemyBossAttack : EnemyAttackBase
 
         if (playerHealth != null)
         {
-            playerHealth.TakeDamage(meleeDamage);
-            OnMeleeHit?.Invoke();
+            if (!playerHealth.TryParryEnemyAttack(transform))
+            {
+                playerHealth.TakeDamage(meleeDamage);
+                OnMeleeHit?.Invoke();
+            }
         }
     }
 
@@ -141,7 +144,7 @@ public class EnemyBossAttack : EnemyAttackBase
 
         for (int burstIndex = 0; burstIndex < burstCount; burstIndex++)
         {
-            if (health != null && health.IsDead)
+            if ((health != null && health.IsDead) || !movement.IsWithinChaseRange)
                 break;
 
             Vector2 centerDir = reaimEachBurst ? GetAimDirection() : lockedDirection;
@@ -183,7 +186,7 @@ public class EnemyBossAttack : EnemyAttackBase
 
     private Vector2 GetAimDirection()
     {
-        if (movement == null || !movement.HasTarget)
+        if (movement == null || !movement.IsWithinChaseRange)
             return Vector2.right;
 
         Transform spawnPoint = firePoint != null ? firePoint : transform;

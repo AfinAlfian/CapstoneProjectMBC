@@ -102,6 +102,6 @@ MonoBehaviour:
   defaultBossScore: 500
   syncWithGameManager: 1
   startingRound: 1
-  advanceRoundOnBossDefeated: 1
+  advanceRoundOnBossDefeated: 0
   bossActiveCheckInterval: 0.25
   gameOverDelay: 0

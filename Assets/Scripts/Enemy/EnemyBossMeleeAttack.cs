@@ -115,7 +115,7 @@ public class EnemyBossMeleeAttack : EnemyAttackBase
         }
 
         // Perbarui arah dash tepat saat mulai menerjang jika target masih ada
-        if (movement != null && movement.HasTarget)
+        if (movement != null && movement.IsWithinChaseRange)
         {
             Vector2 updatedDir = movement.DirectionToTarget;
             if (updatedDir != Vector2.zero)
@@ -129,7 +129,7 @@ public class EnemyBossMeleeAttack : EnemyAttackBase
 
         float elapsed = 0f;
         bool hasHitDuringDash = false;
-        while (elapsed < dashDuration)
+        while (elapsed < dashDuration && movement != null && movement.IsWithinChaseRange)
         {
             if (health != null && health.IsDead)
                 break;
@@ -159,7 +159,7 @@ public class EnemyBossMeleeAttack : EnemyAttackBase
 
     private bool TryApplyDamageToTarget(float maxDistance, int damageAmount, UnityEvent hitEvent)
     {
-        if (movement == null || !movement.HasTarget)
+        if (movement == null || !movement.IsWithinChaseRange)
             return false;
 
         if (movement.DistanceToTarget > maxDistance)
@@ -171,6 +171,9 @@ public class EnemyBossMeleeAttack : EnemyAttackBase
 
         if (playerHealth == null)
             return false;
+
+        if (playerHealth.TryParryEnemyAttack(transform))
+            return true;
 
         playerHealth.TakeDamage(damageAmount);
         hitEvent?.Invoke();
