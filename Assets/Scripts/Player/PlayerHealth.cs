@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
@@ -7,6 +8,13 @@ public class PlayerHealth : MonoBehaviour
     private int currentHealth;
 
     public HeartUI heartUI;
+
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
+    public bool IsDead => isDead;
+
+    public event Action<int, int> OnHealthChanged;
+    public event Action OnPlayerDied;
 
     private bool isDead = false;
     private bool isInvincible = false;
@@ -31,6 +39,8 @@ public class PlayerHealth : MonoBehaviour
 
         if (heartUI != null)
             heartUI.UpdateHearts(currentHealth);
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
     public void TakeDamage(int damage)
@@ -44,6 +54,8 @@ public class PlayerHealth : MonoBehaviour
 
         if (heartUI != null)
             heartUI.UpdateHearts(currentHealth);
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         if (anim != null)
             anim.SetTrigger("Hit");
@@ -70,6 +82,8 @@ public class PlayerHealth : MonoBehaviour
         currentHealth += amount;
         if (heartUI != null)
             heartUI.UpdateHearts(currentHealth);
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
     IEnumerator Invincible()
@@ -92,6 +106,7 @@ public class PlayerHealth : MonoBehaviour
     IEnumerator Die()
     {
         isDead = true;
+        OnPlayerDied?.Invoke();
 
         // stop control
         if (movement != null)
@@ -125,6 +140,8 @@ public class PlayerHealth : MonoBehaviour
 
         if (heartUI != null)
             heartUI.UpdateHearts(currentHealth);
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         isDead = false;
 

@@ -136,6 +136,11 @@ public class PowerUpManager : MonoBehaviour
         activeDrop = drop;
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
+
+        UIManager uiManager = FindFirstObjectByType<UIManager>();
+        if (uiManager != null)
+            uiManager.SetExitHUDButtonActive(false);
+
         EnsureEventSystem();
         BuildSelectionUI(isBoss);
         return true;
@@ -203,6 +208,64 @@ public class PowerUpManager : MonoBehaviour
             BuildProjectileCards(panel.transform);
         else
             BuildPowerUpCards(panel.transform);
+
+        BuildDiscardButton(panel.transform);
+    }
+
+    private void BuildDiscardButton(Transform parent)
+    {
+        GameObject buttonObject = new GameObject(
+            "Discard Button",
+            typeof(RectTransform),
+            typeof(Image),
+            typeof(Button)
+        );
+        RectTransform rect = buttonObject.GetComponent<RectTransform>();
+        rect.SetParent(parent, false);
+        rect.anchorMin = new Vector2(0.5f, 0.5f);
+        rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = new Vector2(0f, -202f);
+        rect.sizeDelta = new Vector2(220f, 44f);
+
+        Image bg = buttonObject.GetComponent<Image>();
+        bg.color = new Color(0.55f, 0.16f, 0.16f, 1f);
+
+        Button button = buttonObject.GetComponent<Button>();
+        button.targetGraphic = bg;
+        button.onClick.AddListener(DiscardSelection);
+        buttonObject.SetActive(true);
+
+        CreateText(
+            "Discard Label",
+            buttonObject.transform,
+            "DISCARD",
+            22,
+            TextAnchor.MiddleCenter,
+            Vector2.zero,
+            new Vector2(200f, 40f),
+            true
+        );
+    }
+
+    public void DiscardSelection()
+    {
+        FinishSelection();
+    }
+
+    public void ForceCloseSelection(bool restoreTimeScale = false)
+    {
+        activeDrop = null;
+        if (selectionCanvas != null)
+            Destroy(selectionCanvas);
+        selectionCanvas = null;
+
+        if (createdEventSystem != null)
+            Destroy(createdEventSystem);
+        createdEventSystem = null;
+
+        if (restoreTimeScale)
+            Time.timeScale = previousTimeScale;
     }
 
     private void BuildPowerUpCards(Transform parent)
@@ -455,6 +518,10 @@ public class PowerUpManager : MonoBehaviour
         if (createdEventSystem != null)
             Destroy(createdEventSystem);
         createdEventSystem = null;
+
+        UIManager uiManager = FindFirstObjectByType<UIManager>();
+        if (uiManager != null)
+            uiManager.SetExitHUDButtonActive(true);
 
         Time.timeScale = previousTimeScale;
     }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -7,6 +8,12 @@ public class EnemyHealth : MonoBehaviour
     [Header("Health Settings")]
     [Min(1)] public int maxHealth = 3;
     [Min(0f)] public float invincibleDuration = 0f;
+
+    [Header("Boss & Score Settings")]
+    [Tooltip("Centang true HANYA pada prefab Boss agar memicu Boss Health Bar di UI.")]
+    public bool isBoss = false;
+    [Tooltip("Skor yang diberikan saat musuh/Boss ini mati.")]
+    [Min(0)] public int scoreValue = 100;
 
     [Header("Player Projectile Integration")]
     [Tooltip("Damage diterima saat terkena PlayerProjectile.")]
@@ -23,6 +30,10 @@ public class EnemyHealth : MonoBehaviour
     public UnityEvent OnTakeDamage;
     public UnityEvent OnDeath;
     public UnityEvent<int, int> OnHealthChanged;
+
+    public static event Action<EnemyHealth> OnAnyEnemySpawned;
+    public static event Action<EnemyHealth, int, int> OnAnyEnemyHealthChanged;
+    public static event Action<EnemyHealth> OnAnyEnemyDied;
 
     private int currentHealth;
     private bool isDead;
@@ -41,7 +52,9 @@ public class EnemyHealth : MonoBehaviour
 
     protected virtual void Start()
     {
+        OnAnyEnemySpawned?.Invoke(this);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnAnyEnemyHealthChanged?.Invoke(this, currentHealth, maxHealth);
     }
 
     public void TakeDamage(int damage)
@@ -58,6 +71,7 @@ public class EnemyHealth : MonoBehaviour
             invincibleUntil = Time.time + invincibleDuration;
 
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnAnyEnemyHealthChanged?.Invoke(this, currentHealth, maxHealth);
         OnTakeDamage?.Invoke();
         OnDamagedHook(damage);
 
@@ -72,6 +86,7 @@ public class EnemyHealth : MonoBehaviour
 
         currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnAnyEnemyHealthChanged?.Invoke(this, currentHealth, maxHealth);
     }
 
     public void ResetHealth()
@@ -88,12 +103,15 @@ public class EnemyHealth : MonoBehaviour
         }
 
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnAnyEnemyHealthChanged?.Invoke(this, currentHealth, maxHealth);
     }
 
     public void InitializeSpawnHealth(int spawnMaxHealth)
     {
         maxHealth = Mathf.Max(1, spawnMaxHealth);
         currentHealth = maxHealth;
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        OnAnyEnemyHealthChanged?.Invoke(this, currentHealth, maxHealth);
     }
 
     private void Die()
@@ -120,6 +138,7 @@ public class EnemyHealth : MonoBehaviour
             powerUpManager.DropFromEnemy(transform.position, GetComponent<EnemyBossAttack>() != null);
 
         OnDeath?.Invoke();
+        OnAnyEnemyDied?.Invoke(this);
         OnDeathHook();
 
         if (destroyOnDeath)
