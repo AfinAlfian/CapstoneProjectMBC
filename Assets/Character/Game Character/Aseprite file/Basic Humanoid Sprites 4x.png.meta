@@ -1,0 +1,522 @@
+fileFormatVersion: 2
+guid: 0c4c4cbc372f3d348a82018e028473bf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1759711102581093588
+    second: Basic Humanoid Sprites 4x_0
+  - first:
+      213: -5965655020583978911
+    second: Basic Humanoid Sprites 4x_1
+  - first:
+      213: 8045119471043715868
+    second: Basic Humanoid Sprites 4x_2
+  - first:
+      213: -4532777688169738392
+    second: Basic Humanoid Sprites 4x_3
+  - first:
+      213: -6901498476303253213
+    second: Basic Humanoid Sprites 4x_4
+  - first:
+      213: -2326243535026132220
+    second: Basic Humanoid Sprites 4x_5
+  - first:
+      213: 8131629091583844053
+    second: Basic Humanoid Sprites 4x_6
+  - first:
+      213: -8313739297636116906
+    second: Basic Humanoid Sprites 4x_7
+  - first:
+      213: 2949328978193133371
+    second: Basic Humanoid Sprites 4x_8
+  - first:
+      213: -3071304329981004840
+    second: Basic Humanoid Sprites 4x_9
+  - first:
+      213: 2471198954694695970
+    second: Basic Humanoid Sprites 4x_10
+  - first:
+      213: 5930022629259787065
+    second: Basic Humanoid Sprites 4x_11
+  - first:
+      213: -8448030142123166794
+    second: Basic Humanoid Sprites 4x_12
+  - first:
+      213: -7546296052674800126
+    second: Basic Humanoid Sprites 4x_13
+  - first:
+      213: 4976437027169813130
+    second: Basic Humanoid Sprites 4x_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 147
+        width: 62
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d438a8acefbb6810800000000000000
+      internalID: 1759711102581093588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_1
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 147
+        width: 54
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 168f09dbd5cb53da0800000000000000
+      internalID: -5965655020583978911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_2
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 147
+        width: 54
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13a327b88106af60800000000000000
+      internalID: 8045119471043715868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_3
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 147
+        width: 50
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86f83d255b65811c0800000000000000
+      internalID: -4532777688169738392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_4
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 147
+        width: 62
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3218b0693b3f830a0800000000000000
+      internalID: -6901498476303253213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_5
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 75
+        width: 58
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40be7b174d587bfd0800000000000000
+      internalID: -2326243535026132220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_6
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 75
+        width: 58
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5de5619539959d070800000000000000
+      internalID: 8131629091583844053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_7
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 75
+        width: 62
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6569139282aaf9c80800000000000000
+      internalID: -8313739297636116906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_8
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 75
+        width: 62
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3fa7f6541f1ee820800000000000000
+      internalID: 2949328978193133371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_9
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 75
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3fc5efbf88065d0800000000000000
+      internalID: -3071304329981004840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_10
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 3
+        width: 62
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22cd4e73b567b4220800000000000000
+      internalID: 2471198954694695970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_11
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 3
+        width: 62
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93bbe07a92cab4250800000000000000
+      internalID: 5930022629259787065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_12
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 3
+        width: 62
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3b4f6685192ca80800000000000000
+      internalID: -8448030142123166794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_13
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 3
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 206d26ad8bb264790800000000000000
+      internalID: -7546296052674800126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Basic Humanoid Sprites 4x_14
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 3
+        width: 54
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a82ce832c1bdf0540800000000000000
+      internalID: 4976437027169813130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Basic Humanoid Sprites 4x_0: 1759711102581093588
+      Basic Humanoid Sprites 4x_1: -5965655020583978911
+      Basic Humanoid Sprites 4x_10: 2471198954694695970
+      Basic Humanoid Sprites 4x_11: 5930022629259787065
+      Basic Humanoid Sprites 4x_12: -8448030142123166794
+      Basic Humanoid Sprites 4x_13: -7546296052674800126
+      Basic Humanoid Sprites 4x_14: 4976437027169813130
+      Basic Humanoid Sprites 4x_2: 8045119471043715868
+      Basic Humanoid Sprites 4x_3: -4532777688169738392
+      Basic Humanoid Sprites 4x_4: -6901498476303253213
+      Basic Humanoid Sprites 4x_5: -2326243535026132220
+      Basic Humanoid Sprites 4x_6: 8131629091583844053
+      Basic Humanoid Sprites 4x_7: -8313739297636116906
+      Basic Humanoid Sprites 4x_8: 2949328978193133371
+      Basic Humanoid Sprites 4x_9: -3071304329981004840
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
