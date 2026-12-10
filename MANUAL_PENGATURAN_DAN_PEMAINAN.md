@@ -111,3 +111,39 @@ Setelah semua musuh biasa dalam ronde dikalahkan, game menampilkan tiga pilihan 
 2. Pada Scene List, pastikan `SampleScene` dan `GameMap` sama-sama aktif. `SampleScene` harus menjadi scene pertama.
 3. Pilih folder output di luar folder `Assets`, lalu tekan **Build**.
 4. Jalankan file executable hasil build. Untuk memeriksa log saat pengujian, aktifkan **Development Build** sebelum membangun.
+
+## 9. Berbagi project agar konfigurasi sama
+
+Untuk menyamakan hierarchy GameObject, Inspector, tampilan game, dan Build Settings, bagikan versi project yang sama lewat Git:
+
+1. Hentikan Play Mode. Simpan `SampleScene`, `GameMap`, prefab, dan asset yang memang ingin dibagikan.
+2. Pastikan pengaturan Version Control menggunakan `Visible Meta Files` dan Asset Serialization menggunakan `Force Text`. Project ini sudah memakai keduanya.
+3. Commit dan push seluruh perubahan project yang diperlukan:
+   - Folder `Assets/`, termasuk semua file `.meta`.
+   - `Packages/manifest.json` dan `Packages/packages-lock.json`.
+   - Folder `ProjectSettings/`.
+   - File `.gitignore` dan `.gitattributes`.
+4. Periksa `git status` sebelum commit. Jangan hilangkan file `.meta`; Unity memakainya untuk menjaga referensi prefab, scene, dan asset tetap tersambung. Jangan commit file konfigurasi pribadi seperti `.vscode/settings.json` kecuali memang ingin dibagikan.
+5. Repo memakai Git LFS untuk beberapa tipe file gambar, audio, model, dan file besar. Setiap anggota perlu memasang Git LFS, lalu menarik file LFS setelah clone.
+
+Langkah untuk anggota lain:
+
+1. Pasang Git LFS, lalu clone repository dan tarik file LFS:
+
+   ```text
+   git lfs install
+   git clone <URL-repository>
+   cd CapstoneProjectMBC
+   git lfs pull
+   git switch <branch-yang-dipakai>
+   ```
+
+   Jika ingin sama persis, gunakan commit hash yang sama, bukan branch yang mungkin sudah berubah.
+2. Jangan membuat project Unity baru lalu hanya menyalin folder `Assets`. Buka folder root hasil clone yang berisi `Assets`, `Packages`, dan `ProjectSettings` melalui Unity Hub.
+3. Pilih Unity `6000.6.11f1`, tunggu proses package restore dan import selesai, lalu buka `Assets/Scenes/SampleScene.unity`.
+4. Jangan membuka `GameMap` sebagai scene awal untuk bermain; loader akan memuatnya secara additive.
+5. Pastikan tidak ada perubahan lokal yang belum disimpan sebelum mengambil perubahan terbaru dari anggota lain. Hindari mengedit scene atau prefab yang sama secara bersamaan.
+
+File scene dan prefab menyimpan hierarchy serta nilai Inspector; `ProjectSettings/` menyimpan konfigurasi project dan scene build. Folder `Library`, `Temp`, `Obj`, `Logs`, `Build`, dan `UserSettings` tidak perlu dibagikan karena dibuat lokal oleh Unity dan sudah diabaikan Git.
+
+Catatan: susunan panel Editor Unity (misalnya posisi tab Hierarchy, Inspector, dan Game) adalah layout lokal pengguna, bukan hierarchy GameObject. Layout panel tidak dijamin sama lewat Git; jika perlu, anggota dapat menyimpan atau mengimpor layout Editor secara terpisah.
