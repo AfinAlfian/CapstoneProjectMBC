@@ -3,13 +3,11 @@ using UnityEngine;
 public class PowerUpDrop : MonoBehaviour
 {
     private PowerUpManager manager;
-    private bool isBossDrop;
     private bool opened;
 
-    public void Initialize(PowerUpManager powerUpManager, bool bossDrop)
+    public void Initialize(PowerUpManager powerUpManager)
     {
         manager = powerUpManager;
-        isBossDrop = bossDrop;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -27,7 +25,7 @@ public class PowerUpDrop : MonoBehaviour
             return;
         }
 
-        opened = manager.OpenChoice(this, isBossDrop);
+        opened = manager.OpenChoice(this);
     }
 
     public void Consume()

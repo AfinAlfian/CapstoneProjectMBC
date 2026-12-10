@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -14,12 +13,6 @@ public class EnemyHealth : MonoBehaviour
     public bool isBoss = false;
     [Tooltip("Skor yang diberikan saat musuh/Boss ini mati.")]
     [Min(0)] public int scoreValue = 100;
-
-    [Header("Player Projectile Integration")]
-    [Tooltip("Damage diterima saat terkena PlayerProjectile.")]
-    [Min(1)] public int playerProjectileDamage = 1;
-    [Tooltip("Otomatis deteksi PlayerProjectile lewat Trigger2D dan Collision2D.")]
-    public bool detectPlayerProjectiles = true;
 
     [Header("Death Settings")]
     public bool destroyOnDeath = true;
@@ -38,7 +31,6 @@ public class EnemyHealth : MonoBehaviour
     private int currentHealth;
     private bool isDead;
     private float invincibleUntil;
-    private readonly HashSet<EntityId> processedProjectiles = new HashSet<EntityId>();
 
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
@@ -93,7 +85,6 @@ public class EnemyHealth : MonoBehaviour
     {
         isDead = false;
         invincibleUntil = 0f;
-        processedProjectiles.Clear();
         currentHealth = maxHealth;
 
         if (disableCollidersOnDeath)
@@ -143,50 +134,6 @@ public class EnemyHealth : MonoBehaviour
 
         if (destroyOnDeath)
             Destroy(gameObject, deathDestroyDelay);
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (!detectPlayerProjectiles || isDead)
-            return;
-
-        TryHandlePlayerProjectile(other);
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (!detectPlayerProjectiles || isDead)
-            return;
-
-        TryHandlePlayerProjectile(collision.collider);
-    }
-
-    private void TryHandlePlayerProjectile(Collider2D hitCollider)
-    {
-        if (hitCollider == null)
-            return;
-
-        PlayerProjectile projectile = hitCollider.GetComponent<PlayerProjectile>();
-        if (projectile == null)
-            projectile = hitCollider.GetComponentInParent<PlayerProjectile>();
-
-        if (projectile == null)
-            return;
-
-        HandlePlayerProjectile(projectile);
-    }
-
-    public void HandlePlayerProjectile(PlayerProjectile projectile)
-    {
-        if (!detectPlayerProjectiles || isDead || projectile == null || !projectile.TryRegisterHit())
-            return;
-
-        EntityId projectileId = projectile.GetEntityId();
-        if (!processedProjectiles.Add(projectileId))
-            return;
-
-        int damage = projectile.Damage > 0 ? projectile.Damage : playerProjectileDamage;
-        TakeDamage(damage);
     }
 
     // Hook opsional untuk subclass jika ingin custom behavior tanpa mengubah logika inti

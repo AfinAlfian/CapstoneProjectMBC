@@ -20,6 +20,7 @@ public class PlayerHealth : MonoBehaviour
     private bool isInvincible = false;
 
     private PlayerMovement movement;
+    private PlayerAttack playerAttack;
     private Animator anim;
     private Rigidbody2D rb;
 
@@ -29,6 +30,7 @@ public class PlayerHealth : MonoBehaviour
     void Awake()
     {
         movement = GetComponent<PlayerMovement>();
+        playerAttack = GetComponent<PlayerAttack>();
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
     }
@@ -73,6 +75,11 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public bool TryParryEnemyAttack(Transform attacker)
+    {
+        return playerAttack != null && playerAttack.TryParryEnemyAttack(attacker);
+    }
+
     public void IncreaseMaxHealth(int amount)
     {
         if (isDead || amount <= 0)
@@ -80,6 +87,19 @@ public class PlayerHealth : MonoBehaviour
 
         maxHealth += amount;
         currentHealth += amount;
+        if (heartUI != null)
+            heartUI.UpdateHearts(currentHealth);
+
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
+
+    public void DecreaseMaxHealth(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        maxHealth = Mathf.Max(1, maxHealth - amount);
+        currentHealth = Mathf.Min(currentHealth, maxHealth);
         if (heartUI != null)
             heartUI.UpdateHearts(currentHealth);
 
@@ -111,6 +131,8 @@ public class PlayerHealth : MonoBehaviour
         // stop control
         if (movement != null)
             movement.enabled = false;
+        if (playerAttack != null)
+            playerAttack.enabled = false;
 
         if (rb != null)
             rb.linearVelocity = Vector2.zero;
@@ -124,6 +146,10 @@ public class PlayerHealth : MonoBehaviour
         if (GameOverUI.instance != null)
         {
             GameOverUI.instance.Show(this);
+        }
+        else
+        {
+            Time.timeScale = 0f;
         }
     }
 
@@ -152,5 +178,7 @@ public class PlayerHealth : MonoBehaviour
         // aktifkan control lagi
         if (movement != null)
             movement.enabled = true;
+        if (playerAttack != null)
+            playerAttack.enabled = true;
     }
 }

@@ -200,8 +200,6 @@ MonoBehaviour:
   invincibleDuration: 0
   isBoss: 1
   scoreValue: 100
-  playerProjectileDamage: 1
-  detectPlayerProjectiles: 1
   destroyOnDeath: 1
   deathDestroyDelay: 0
   disableCollidersOnDeath: 1
@@ -230,10 +228,15 @@ MonoBehaviour:
   playerTag: Player
   targetSearchInterval: 0.5
   moveSpeed: 3
+  chaseRange: 15
   stopDistance: 1.2
   retreatDistance: 0
   retreatSpeedMultiplier: 0.85
   freezeZRotation: 1
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  obstacleLookAhead: 0.8
   flipXToFaceTarget: 0
   OnMovingChanged:
     m_PersistentCalls:

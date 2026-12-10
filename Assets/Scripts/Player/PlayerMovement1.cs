@@ -23,7 +23,8 @@ public class PlayerMovement : MonoBehaviour
             Input.GetAxisRaw("Vertical")
         ).normalized;
         isRunning = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-        anim.SetFloat("Speed", moveInput.magnitude * (isRunning ? runSpeedMultiplier : 1f));
+        if (anim != null)
+            anim.SetFloat("Speed", moveInput.magnitude * (isRunning ? runSpeedMultiplier : 1f));
     }
 
     void FixedUpdate()
@@ -35,5 +36,10 @@ public class PlayerMovement : MonoBehaviour
     public void IncreaseMoveSpeed(float amount)
     {
         moveSpeed += Mathf.Max(0f, amount);
+    }
+
+    public void DecreaseMoveSpeed(float amount)
+    {
+        moveSpeed -= Mathf.Max(0f, amount);
     }
 }

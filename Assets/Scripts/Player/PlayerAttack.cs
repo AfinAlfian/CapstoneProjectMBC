@@ -1,300 +1,142 @@
+using System.Collections.Generic;
 using UnityEngine;
-
-public enum ProjectileType
-{
-    Standard,
-    Shotgun,
-    TripleBarrel,
-    Laser,
-    Boomerang,
-    HalfCircleShot
-}
+using UnityEngine.Events;
 
 public class PlayerAttack : MonoBehaviour
 {
-    public GameObject projectilePrefab;
-    public Transform firePoint;
+    [Header("Melee Attack")]
     [Min(0.01f)] public float attackInterval = 0.5f;
-    [Min(0.1f)] public float projectileSpeed = 10f;
-    [Min(0.05f)] public float projectileLifetime = 3f;
-    [Min(1)] public int projectileDamage = 1;
-    [SerializeField] private ProjectileType currentProjectileType = ProjectileType.Standard;
-
-    [Header("Projectile Sprites")]
-    public Sprite standardProjectileSprite;
-    public Sprite shotgunProjectileSprite;
-    public Sprite tripleBarrelProjectileSprite;
-    public Sprite boomerangSprite;
-    public Sprite halfCircleShotProjectileSprite;
-
-    [Header("Shotgun")]
-    [Min(1)] public int shotgunProjectileCount = 5;
-    [Range(1f, 180f)] public float shotgunSpreadAngle = 70f;
-    [Min(1)] public int shotgunDamage = 1;
-    [Min(0.1f)] public float shotgunSpeed = 16f;
-    [Min(0.1f)] public float shotgunRange = 4f;
-
-    [Header("Triple Barrel")]
-    [Min(1)] public int tripleBarrelProjectileCount = 3;
-    [Min(0f)] public float tripleBarrelSpacing = 0.25f;
-    [Min(1)] public int tripleBarrelDamage = 1;
-    [Min(0.1f)] public float tripleBarrelSpeed = 12f;
-    [Min(0.1f)] public float tripleBarrelRange = 8f;
-
-    [Header("Laser")]
-    [Min(0.1f)] public float laserRange = 12f;
-    [Min(0.01f)] public float laserWidth = 0.12f;
-    [Min(1)] public int laserDamage = 1;
-    [Min(0.01f)] public float laserDamageInterval = 0.2f;
-    public Material laserMaterial;
-    public Color laserColor = Color.cyan;
-
-    [Header("Boomerang")]
-    [Min(1)] public int boomerangDamage = 1;
-    [Min(0.1f)] public float boomerangSpeed = 10f;
-    [Min(0.1f)] public float boomerangDistance = 5f;
-
-    [Header("Half-Circle Shot")]
-    [Min(1)] public int halfCircleProjectileCount = 11;
-    [Min(1)] public int halfCircleDamage = 1;
-    [Min(0.1f)] public float halfCircleSpeed = 10f;
-    [Min(0.1f)] public float halfCircleRange = 7f;
+    [Min(0.1f)] public float meleeRange = 1.5f;
+    [Range(0f, 360f)] public float meleeAngle = 100f;
+    [Min(1)] public int meleeDamage = 1;
+    [Min(0f)] public float parryWindow = 0.2f;
+    public UnityEvent OnParrySucceeded = new UnityEvent();
 
     private Camera aimCamera;
     private float nextAttackTime;
-    private float projectileSpeedBonus;
-    private int projectileDamageBonus;
-    private LaserBeam laserBeam;
-
-    public ProjectileType CurrentProjectileType => currentProjectileType;
+    private float parryWindowEndTime;
+    private bool hasParriedDuringWindow;
+    private float attackSpeedBonus;
+    private int damageBonus;
+    private Vector2 lastAimDirection = Vector2.right;
 
     private void Start()
     {
-        if (projectilePrefab == null)
-        {
-            Debug.LogError("Assign a projectile prefab to PlayerAttack.", this);
-            enabled = false;
-            return;
-        }
-
-        if (projectilePrefab.GetComponent<PlayerProjectile>() == null)
-        {
-            Debug.LogError("The projectile prefab must have a PlayerProjectile component.", this);
-            enabled = false;
-            return;
-        }
-
         aimCamera = Camera.main;
         if (aimCamera == null)
         {
             Debug.LogError("PlayerAttack requires a camera tagged MainCamera.", this);
             enabled = false;
-            return;
         }
-
-        if (currentProjectileType == ProjectileType.Laser)
-            ConfigureLaser();
     }
 
     private void Update()
     {
-        if (Time.timeScale <= 0f)
+        if (Time.timeScale <= 0f || !TryGetAimDirection(out Vector2 direction))
+            return;
+
+        lastAimDirection = direction;
+        if (!Input.GetMouseButtonDown(0) || Time.time < nextAttackTime)
+            return;
+
+        parryWindowEndTime = Time.time + Mathf.Max(0f, parryWindow);
+        hasParriedDuringWindow = false;
+        PerformMeleeAttack(direction);
+        nextAttackTime = Time.time + GetAttackInterval();
+    }
+
+    public void UpgradeAttackSpeed(float increase)
+    {
+        attackSpeedBonus += Mathf.Max(0f, increase);
+    }
+
+    public void UpgradeDamage(int increase)
+    {
+        damageBonus += Mathf.Max(0, increase);
+    }
+
+    public void DowngradeAttackSpeed(float decrease)
+    {
+        attackSpeedBonus = Mathf.Max(0f, attackSpeedBonus - Mathf.Max(0f, decrease));
+    }
+
+    public void DowngradeDamage(int decrease)
+    {
+        damageBonus = Mathf.Max(0, damageBonus - Mathf.Max(0, decrease));
+    }
+
+    public bool TryParryEnemyAttack(Transform attacker)
+    {
+        if (attacker == null || Time.time >= parryWindowEndTime)
+            return false;
+
+        Vector2 directionToAttacker = (Vector2)attacker.position - (Vector2)transform.position;
+        if (directionToAttacker.sqrMagnitude > 0f &&
+            Vector2.Angle(lastAimDirection, directionToAttacker) > meleeAngle * 0.5f)
+            return false;
+
+        if (!hasParriedDuringWindow)
         {
-            if (laserBeam != null)
-                laserBeam.PauseBeam();
-            return;
+            hasParriedDuringWindow = true;
+            OnParrySucceeded?.Invoke();
         }
-
-        if (!TryGetAimDirection(out Vector2 direction, out Transform spawnPoint))
-            return;
-
-        if (currentProjectileType == ProjectileType.Laser)
-        {
-            if (laserBeam == null)
-                ConfigureLaser();
-            laserBeam.SetAimDirection(direction);
-            return;
-        }
-
-        if (laserBeam != null)
-            laserBeam.StopBeam();
-
-        if (Time.time < nextAttackTime)
-            return;
-
-        Fire(direction, spawnPoint);
-        nextAttackTime = Time.time + Mathf.Max(attackInterval, 0.01f);
+        return true;
     }
 
-    public void SetProjectileType(ProjectileType projectileType)
+    private bool TryGetAimDirection(out Vector2 direction)
     {
-        if (!System.Enum.IsDefined(typeof(ProjectileType), projectileType))
-        {
-            Debug.LogError("The requested projectile type is not supported.", this);
-            return;
-        }
-
-        currentProjectileType = projectileType;
-        if (currentProjectileType == ProjectileType.Laser)
-            ConfigureLaser();
-        else if (laserBeam != null)
-            laserBeam.StopBeam();
-    }
-
-    public void UpgradeFireRate(float intervalReduction)
-    {
-        float reduction = Mathf.Max(0f, intervalReduction);
-        attackInterval = Mathf.Max(0.05f, attackInterval - reduction);
-        laserDamageInterval = Mathf.Max(0.05f, laserDamageInterval - reduction);
-        if (currentProjectileType == ProjectileType.Laser)
-            ConfigureLaser();
-    }
-
-    public void UpgradeProjectileSpeed(float speedIncrease)
-    {
-        projectileSpeedBonus += Mathf.Max(0f, speedIncrease);
-    }
-
-    public void UpgradeProjectileDamage(int damageIncrease)
-    {
-        projectileDamageBonus += Mathf.Max(0, damageIncrease);
-        if (currentProjectileType == ProjectileType.Laser)
-            ConfigureLaser();
-    }
-
-    private bool TryGetAimDirection(out Vector2 direction, out Transform spawnPoint)
-    {
-        spawnPoint = firePoint != null ? firePoint : transform;
         direction = Vector2.zero;
-
         if (aimCamera == null)
             return false;
 
         Ray mouseRay = aimCamera.ScreenPointToRay(Input.mousePosition);
-        Plane aimPlane = new Plane(Vector3.forward, spawnPoint.position);
+        Plane aimPlane = new Plane(Vector3.forward, transform.position);
         if (!aimPlane.Raycast(mouseRay, out float distance))
             return false;
 
-        direction = ((Vector2)mouseRay.GetPoint(distance) - (Vector2)spawnPoint.position).normalized;
+        direction = ((Vector2)mouseRay.GetPoint(distance) - (Vector2)transform.position).normalized;
         return direction != Vector2.zero;
     }
 
-    private void Fire(Vector2 direction, Transform spawnPoint)
+    private void PerformMeleeAttack(Vector2 direction)
     {
-        switch (currentProjectileType)
+        Collider2D[] targets = Physics2D.OverlapCircleAll(transform.position, meleeRange);
+        HashSet<EnemyHealth> damagedEnemies = new HashSet<EnemyHealth>();
+        float aimAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        int damage = Mathf.Max(1, meleeDamage + damageBonus);
+
+        foreach (Collider2D target in targets)
         {
-            case ProjectileType.Standard:
-                ProjectilePatterns.FireSingle(
-                    projectilePrefab,
-                    spawnPoint.position,
-                    direction,
-                    GetSpeed(projectileSpeed),
-                    projectileLifetime,
-                    GetDamage(projectileDamage),
-                    standardProjectileSprite
-                );
-                break;
+            EnemyHealth enemy = target.GetComponentInParent<EnemyHealth>();
+            if (enemy == null || enemy.IsDead || !damagedEnemies.Add(enemy))
+                continue;
 
-            case ProjectileType.Shotgun:
-                ProjectilePatterns.FireFan(
-                    projectilePrefab,
-                    spawnPoint.position,
-                    direction,
-                    shotgunProjectileCount,
-                    shotgunSpreadAngle,
-                    GetSpeed(shotgunSpeed),
-                    shotgunRange,
-                    GetDamage(shotgunDamage),
-                    shotgunProjectileSprite
-                );
-                break;
+            Vector2 toEnemy = (Vector2)enemy.transform.position - (Vector2)transform.position;
+            float enemyAngle = Mathf.Atan2(toEnemy.y, toEnemy.x) * Mathf.Rad2Deg;
+            if (toEnemy.sqrMagnitude > 0f &&
+                Mathf.Abs(Mathf.DeltaAngle(aimAngle, enemyAngle)) > meleeAngle * 0.5f)
+                continue;
 
-            case ProjectileType.TripleBarrel:
-                ProjectilePatterns.FireParallel(
-                    projectilePrefab,
-                    spawnPoint.position,
-                    direction,
-                    tripleBarrelProjectileCount,
-                    tripleBarrelSpacing,
-                    GetSpeed(tripleBarrelSpeed),
-                    tripleBarrelRange,
-                    GetDamage(tripleBarrelDamage),
-                    tripleBarrelProjectileSprite
-                );
-                break;
-
-            case ProjectileType.Boomerang:
-                FireBoomerang(spawnPoint.position, direction);
-                break;
-
-            case ProjectileType.HalfCircleShot:
-                ProjectilePatterns.FireFan(
-                    projectilePrefab,
-                    spawnPoint.position,
-                    direction,
-                    halfCircleProjectileCount,
-                    180f,
-                    GetSpeed(halfCircleSpeed),
-                    halfCircleRange,
-                    GetDamage(halfCircleDamage),
-                    halfCircleShotProjectileSprite
-                );
-                break;
+            enemy.TakeDamage(damage);
         }
     }
 
-    private void FireBoomerang(Vector3 spawnPosition, Vector2 direction)
+    private float GetAttackInterval()
     {
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        GameObject projectileObject = Instantiate(
-            projectilePrefab,
-            spawnPosition,
-            Quaternion.Euler(0f, 0f, angle)
-        );
-
-        PlayerProjectile playerProjectile = projectileObject.GetComponent<PlayerProjectile>();
-        playerProjectile.enabled = false;
-
-        BoomerangProjectile boomerang = projectileObject.AddComponent<BoomerangProjectile>();
-        boomerang.Launch(
-            direction,
-            GetSpeed(boomerangSpeed),
-            boomerangDistance,
-            GetDamage(boomerangDamage),
-            transform,
-            boomerangSprite
-        );
+        return Mathf.Max(0.05f, attackInterval / (1f + attackSpeedBonus));
     }
 
-    private int GetDamage(int baseDamage)
+    private void OnDrawGizmosSelected()
     {
-        return Mathf.Max(1, baseDamage + projectileDamageBonus);
-    }
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, meleeRange);
 
-    private float GetSpeed(float baseSpeed)
-    {
-        return Mathf.Max(0.1f, baseSpeed + projectileSpeedBonus);
-    }
-
-    private void ConfigureLaser()
-    {
-        if (laserBeam == null)
-            laserBeam = GetComponent<LaserBeam>() ?? gameObject.AddComponent<LaserBeam>();
-
-        laserBeam.Configure(
-            firePoint != null ? firePoint : transform,
-            laserRange,
-            laserWidth,
-            GetDamage(laserDamage),
-            laserDamageInterval,
-            laserMaterial,
-            laserColor
-        );
-    }
-
-    private void OnDisable()
-    {
-        if (laserBeam != null)
-            laserBeam.StopBeam();
+        Vector3 origin = transform.position;
+        float aimAngle = Mathf.Atan2(lastAimDirection.y, lastAimDirection.x) * Mathf.Rad2Deg;
+        float halfAngle = meleeAngle * 0.5f;
+        Vector3 startDirection = Quaternion.Euler(0f, 0f, aimAngle - halfAngle) * Vector3.right;
+        Vector3 endDirection = Quaternion.Euler(0f, 0f, aimAngle + halfAngle) * Vector3.right;
+        Gizmos.DrawLine(origin, origin + startDirection * meleeRange);
+        Gizmos.DrawLine(origin, origin + endDirection * meleeRange);
     }
 }

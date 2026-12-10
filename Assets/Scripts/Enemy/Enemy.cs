@@ -9,8 +9,10 @@ public class Enemy : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             PlayerHealth player = collision.gameObject.GetComponent<PlayerHealth>();
+            if (player == null)
+                player = collision.gameObject.GetComponentInParent<PlayerHealth>();
 
-            if (player != null)
+            if (player != null && !player.TryParryEnemyAttack(transform))
                 player.TakeDamage(damage);
         }
     }
