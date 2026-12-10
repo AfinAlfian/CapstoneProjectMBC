@@ -8,8 +8,8 @@ Panduan ini menjelaskan cara membuka, memeriksa, mengatur, dan memainkan build e
 2. Tunggu proses import package selesai. Package AI Navigation sudah tercantum di `Packages/manifest.json`.
 3. Buka `File > Build Profiles` (atau `File > Build Settings`, tergantung layout Unity).
 4. Pastikan kedua scene berikut aktif:
-   - `Assets/Scenes/SampleScene.unity` sebagai scene gameplay.
-   - `Assets/GameMap.unity` agar dapat dimuat secara additive oleh game.
+   - `Assets/TEST/SampleScene.unity` sebagai scene gameplay.
+   - `Assets/TEST/GameMap.unity` agar dapat dimuat secara additive oleh game.
 5. Untuk mengetes, buka `SampleScene` lalu tekan tombol **Play**. Jangan menjalankan `GameMap` saja.
 
 `GameMapSceneLoader` pada `SampleScene` memuat `GameMap` secara additive. `TilemapNavMeshBuilder2D` membangun NavMesh runtime dari Tilemap, jadi tidak perlu menekan tombol Bake secara manual. Jika builder hilang tetapi Grid, Floor, dan Wall ditemukan, loader mencoba menambahkannya saat runtime; tetap simpan builder pada scene agar tidak bergantung pada perbaikan otomatis ini.
@@ -35,17 +35,22 @@ Kontrol saat bermain:
 
 Nilai melee awal pada `PlayerAttack` adalah interval `0.5` detik, jangkauan `1.5`, sudut `100` derajat, damage `1`, dan jendela parry `0.2` detik. Nilai ini dapat disesuaikan di Inspector. Jika menambahkan Animator ke Player, buat parameter float bernama `Speed`; Animator tidak wajib untuk gerakan.
 
-## 3. Periksa map dan NavMesh
+## 3. Edit map dan periksa NavMesh
 
-Buka `Assets/GameMap.unity`:
+Buka `Assets/TEST/GameMap.unity`. Scene ini menggunakan prefab `Assets/TEST/Grid.prefab`, yang berisi Grid serta Tilemap `Floor` dan `Wall`. Untuk mengubah map secara permanen:
 
-1. Pada Grid, pastikan terdapat Tilemap bernama `Floor` dan `Wall`.
-2. Pada komponen `TilemapNavMeshBuilder2D`, pastikan `Floor Tilemap` dan `Wall Tilemap` terisi. Jika kosong, drag masing-masing Tilemap ke field yang sesuai.
-3. Pastikan area NavMesh bernama persis `Walkable` dan `Not Walkable` ada di pengaturan Navigation. Floor dipakai sebagai area jalan; Wall menjadi penghalang.
-4. Nilai awal builder adalah Agent Type ID `0`, radius `0.3`, minimum region `0.5`, ketebalan floor `0.05`, dan kedalaman wall modifier `2`.
-5. Pastikan floor memiliki tile dan wall ditempatkan pada Tilemap yang benar. Perubahan besar pada struktur map dapat memerlukan penyesuaian spawn point.
+1. Di Project window, buka `Assets/TEST/Grid.prefab` (double-click untuk masuk Prefab Mode).
+2. Buka Tile Palette melalui `Window > 2D > Tile Palette`, lalu pilih palette yang tersedia, misalnya `New Tile Palette` di `Assets/Tiles`.
+3. Pilih Tilemap `Floor` pada Hierarchy untuk melukis atau menghapus lantai. Pilih Tilemap `Wall` untuk menambahkan atau menghapus penghalang.
+4. Simpan prefab setelah selesai. Perubahan akan digunakan oleh `GameMap` saat dimuat.
 
-Pada `SampleScene`, pastikan GameObject `GameMapLoader` aktif dan nama scene-nya `GameMap`. Saat runtime, builder membuat NavMesh sebelum musuh mulai mengejar Player.
+Perubahan pada `Grid.prefab` berlaku di semua scene yang menggunakannya. Jika perubahan hanya untuk satu scene, buat prefab duplikat atau unpack instance Grid pada scene tersebut terlebih dahulu.
+
+Floor menjadi area jalan NavMesh, sedangkan Wall menjadi penghalang. Jangan menghapus Tilemap atau komponen `TilemapNavMeshBuilder2D`. Pastikan referensi `Floor Tilemap` dan `Wall Tilemap` terisi, dan area NavMesh bernama persis `Walkable` serta `Not Walkable`. Nilai awal builder adalah Agent Type ID `0`, radius `0.3`, minimum region `0.5`, ketebalan floor `0.05`, dan kedalaman wall modifier `2`.
+
+Pastikan floor masih menutupi lokasi Player dan spawn musuh/boss. Perubahan besar pada map dapat memerlukan penyesuaian spawn point. NavMesh dibangun otomatis saat runtime, jadi tidak perlu Bake manual.
+
+Jalankan `Assets/TEST/SampleScene.unity`, bukan `GameMap` saja. Pastikan `GameMapLoader` aktif dan nama scene-nya `GameMap`; scene tersebut memuat map secara additive dan membangun NavMesh sebelum musuh mulai mengejar Player.
 
 Musuh di prefab menggunakan `EnemyMovement`, `EnemyHealth`, collider, dan `Rigidbody2D`. `EnemyMovement` mewajibkan `NavMeshAgent` dan menambahkan Agent jika belum ada; Agent dikonfigurasi untuk navigasi 2D secara otomatis. Jangan menghapus komponen movement, Agent, atau `Rigidbody2D` dari prefab musuh. Target ditemukan melalui Tag `Player`. Sistem ini menggunakan `TilemapNavMeshBuilder2D`, bukan `NavMeshSurface`; jangan menggandakan atau menambahkan `NavMeshSurface` ke Grid.
 
@@ -58,16 +63,16 @@ Pilih Player lalu buka komponen `EndlessRoundManager`. Scene sudah mempunyai nil
 | Map Scene Name | `GameMap` |
 | Regular Rounds Per Cycle | `3` |
 | Regular Enemy Prefabs | `enemyMelee`, `enemyRanged` |
-| Regular Spawn Points | `(-10, 0.5, 0)`, `(-5, 0.5, 0)`, `(0, 0.5, 0)`, `(5, 0.5, 0)`, `(10, 0.5, 0)` |
+| Regular Spawn Points | Transform `RegularSpawnPoint_01` hingga `_05` |
 | Left Player Position | `(0.5, 0.5, 0)` |
 | Boss Prefabs | `enemyBoss`, `enemyBoss 1`, `enemyBoss 2`, `enemyBoss 3` |
-| Boss Spawn Points | `(34, 0.5, 0)` |
+| Boss Spawn Points | Transform `BossSpawnPoint_01` dan marker tambahan jika diperlukan |
 | Boss Player Position | `(30.5, 0.5, 0)` |
 | Health Increase Per Cycle | `1` |
 | Damage Increase Per Cycle | `1` |
 | Move Speed Increase Per Cycle | `0.25` |
 
-Setiap entry pada `Regular Spawn Points` menghasilkan satu musuh per ronde. Semua posisi adalah koordinat world XY dengan Z `0`; pastikan titik spawn dan posisi Player berada di atas area NavMesh. Manager mencari posisi jalan terdekat dalam jarak `1.5`. Jika tidak ditemukan, periksa pesan error di Console dan pindahkan titik ke atas tile Floor.
+Buat GameObject kosong untuk setiap titik spawn, lalu atur posisinya dengan Transform di Scene. Taruh titik-titik ini di bawah GameObject root seperti `SpawnPoints`, bukan sebagai child Player agar tidak ikut berpindah saat Player diteleportasi. Pada Inspector, atur `Size` di array `Regular Spawn Points` atau `Boss Spawn Points`, lalu drag Transform tiap marker dari Hierarchy ke slot Element. Setiap titik reguler menghasilkan satu musuh per ronde. Untuk boss, satu titik dari `Boss Spawn Points` yang terisi akan dipilih secara acak pada tiap ronde boss; jenis boss juga dipilih acak. Pastikan titik boss berada di atas area NavMesh (maksimal `0.25` unit dari permukaan jalan); jika tidak, Console menampilkan error. Spawn musuh biasa dan posisi Player masih mencari titik NavMesh terdekat dalam jarak `1.5`.
 
 Atur `Health Increase Per Cycle`, `Damage Increase Per Cycle`, dan `Move Speed Increase Per Cycle` untuk mengubah kenaikan kesulitan setelah boss dikalahkan. Nilai tersebut berlaku pada musuh biasa maupun boss di siklus selanjutnya.
 
@@ -81,7 +86,7 @@ Pada komponen `PowerUpManager` di Player:
 - `Melee Damage Increase`: tambahan damage serangan melee.
 - `Health Increase Amount`: tambahan Max HP dan HP saat diperoleh.
 
-Setelah semua musuh biasa dalam ronde dikalahkan, game menampilkan tiga pilihan power-up. Pilih satu, gunakan tombol `LEWATI`, atau buka `BUANG MILIK` untuk membuang satu stack yang sudah dimiliki. Power-up yang tidak dibuang tetap terbawa ke siklus berikutnya.
+Setelah semua musuh biasa dalam ronde dikalahkan, game menampilkan tiga pilihan power-up. Pilih satu atau tekan `LEWATI` untuk melanjutkan tanpa mengambil reward. Power-up yang sudah dimiliki tetap terbawa ke siklus berikutnya.
 
 ## 6. Alur bermain
 
@@ -140,7 +145,7 @@ Langkah untuk anggota lain:
 
    Jika ingin sama persis, gunakan commit hash yang sama, bukan branch yang mungkin sudah berubah.
 2. Jangan membuat project Unity baru lalu hanya menyalin folder `Assets`. Buka folder root hasil clone yang berisi `Assets`, `Packages`, dan `ProjectSettings` melalui Unity Hub.
-3. Pilih Unity `6000.6.11f1`, tunggu proses package restore dan import selesai, lalu buka `Assets/Scenes/SampleScene.unity`.
+3. Pilih Unity `6000.6.11f1`, tunggu proses package restore dan import selesai, lalu buka `Assets/TEST/SampleScene.unity`.
 4. Jangan membuka `GameMap` sebagai scene awal untuk bermain; loader akan memuatnya secara additive.
 5. Pastikan tidak ada perubahan lokal yang belum disimpan sebelum mengambil perubahan terbaru dari anggota lain. Hindari mengedit scene atau prefab yang sama secara bersamaan.
 

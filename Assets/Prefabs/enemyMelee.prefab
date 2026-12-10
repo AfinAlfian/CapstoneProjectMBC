@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 996109706981209368}
   - component: {fileID: 6275996458304501852}
   - component: {fileID: 7941381764054587976}
+  - component: {fileID: 3395908288128529226}
   m_Layer: 0
   m_Name: enemyMelee
   m_TagString: Untagged
@@ -33,7 +34,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.93, y: -2.44, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -198,6 +199,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 3
   invincibleDuration: 0
+  isBoss: 0
+  scoreValue: 100
   destroyOnDeath: 1
   deathDestroyDelay: 0
   disableCollidersOnDeath: 1
@@ -226,6 +229,11 @@ MonoBehaviour:
   playerTag: Player
   targetSearchInterval: 0.5
   moveSpeed: 3
+  navMeshAgentRadius: 0.3
+  navMeshAgentAcceleration: 20
+  navMeshSampleDistance: 1.5
+  destinationUpdateInterval: 0.15
+  destinationUpdateThreshold: 0.25
   chaseRange: 15
   stopDistance: 1.2
   retreatDistance: 0
@@ -233,7 +241,7 @@ MonoBehaviour:
   freezeZRotation: 1
   obstacleLayers:
     serializedVersion: 2
-    m_Bits: 4294967291
+    m_Bits: 123
   obstacleLookAhead: 0.8
   flipXToFaceTarget: 0
   OnMovingChanged:
@@ -265,3 +273,25 @@ MonoBehaviour:
   OnMeleeHit:
     m_PersistentCalls:
       m_Calls: []
+--- !u!195 &3395908288128529226
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5363098479918757738}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4

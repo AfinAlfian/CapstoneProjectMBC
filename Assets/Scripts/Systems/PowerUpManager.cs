@@ -206,28 +206,19 @@ public class PowerUpManager : MonoBehaviour
 
         BuildPowerUpCards(panel.transform);
 
-        BuildDiscardButton(panel.transform);
+        BuildSkipButton(panel.transform);
     }
 
-    private void BuildDiscardButton(Transform parent)
+    private void BuildSkipButton(Transform parent)
     {
         CreateActionButton(
             "Skip Reward Button",
             "LEWATI",
             parent,
-            new Vector2(-130f, -202f),
+            new Vector2(0f, -202f),
             new Vector2(220f, 44f),
             new Color(0.55f, 0.16f, 0.16f, 1f),
             DiscardSelection);
-
-        CreateActionButton(
-            "Discard Owned Power-up Button",
-            "BUANG MILIK",
-            parent,
-            new Vector2(130f, -202f),
-            new Vector2(220f, 44f),
-            new Color(0.3f, 0.22f, 0.4f, 1f),
-            OpenOwnedPowerUpDiscard);
     }
 
     private void OpenOwnedPowerUpDiscard()

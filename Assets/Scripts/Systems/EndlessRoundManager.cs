@@ -15,12 +15,14 @@ public class EndlessRoundManager : MonoBehaviour
     [Header("Regular Rounds")]
     [Min(1)] public int regularRoundsPerCycle = 3;
     public GameObject[] regularEnemyPrefabs;
-    public Vector3[] regularSpawnPoints;
+    [Tooltip("Assign one empty GameObject Transform for each regular enemy spawn location.")]
+    public Transform[] regularSpawnPoints;
     public Vector3 leftPlayerPosition = new Vector3(0.5f, 0.5f, 0f);
 
     [Header("Boss Round")]
     public GameObject[] bossPrefabs;
-    public Vector3[] bossSpawnPoints;
+    [Tooltip("Set Size and assign one Transform per boss spawn location; one is chosen randomly per boss round.")]
+    public Transform[] bossSpawnPoints;
     public Vector3 bossPlayerPosition = new Vector3(30.5f, 0.5f, 0f);
     [Min(0f)] public float bossDefeatTransitionDelay = 1f;
 
@@ -180,7 +182,14 @@ public class EndlessRoundManager : MonoBehaviour
                 return;
             }
 
-            GameObject enemy = SpawnEnemy(prefab, regularSpawnPoints[i], false);
+            Transform spawnPoint = regularSpawnPoints[i];
+            if (spawnPoint == null)
+            {
+                Debug.LogError($"Regular spawn point at index {i} is not assigned.", this);
+                continue;
+            }
+
+            GameObject enemy = SpawnEnemy(prefab, spawnPoint.position, false);
             if (enemy != null)
                 spawnedCount++;
         }
@@ -233,13 +242,24 @@ public class EndlessRoundManager : MonoBehaviour
             return;
         }
 
-        if (bossSpawnPoints == null || bossSpawnPoints.Length == 0)
+        List<Transform> availableBossSpawnPoints = new List<Transform>();
+        if (bossSpawnPoints != null)
         {
-            Debug.LogError("Configure at least one boss spawn point.", this);
+            for (int i = 0; i < bossSpawnPoints.Length; i++)
+            {
+                if (bossSpawnPoints[i] != null)
+                    availableBossSpawnPoints.Add(bossSpawnPoints[i]);
+            }
+        }
+
+        if (availableBossSpawnPoints.Count == 0)
+        {
+            Debug.LogError("Assign at least one boss spawn point.", this);
             return;
         }
 
-        Vector3 spawnPosition = bossSpawnPoints[Random.Range(0, bossSpawnPoints.Length)];
+        Transform bossSpawnPoint = availableBossSpawnPoints[Random.Range(0, availableBossSpawnPoints.Count)];
+        Vector3 spawnPosition = bossSpawnPoint.position;
         GameObject boss = SpawnEnemy(prefab, spawnPosition, true);
         if (boss == null)
             return;
@@ -252,12 +272,18 @@ public class EndlessRoundManager : MonoBehaviour
 
     private GameObject SpawnEnemy(GameObject prefab, Vector3 position, bool isBoss)
     {
-        if (!TrySampleWalkablePosition(position, out Vector3 spawnPosition))
+        float sampleDistance = isBoss ? 0.25f : 1.5f;
+        if (!TrySampleWalkablePosition(position, out Vector3 sampledPosition, sampleDistance))
         {
-            Debug.LogError($"Enemy spawn position {position} is not on the NavMesh.", this);
+            Debug.LogError(
+                isBoss
+                    ? $"Boss spawn point {position} must be on or within {sampleDistance} units of the NavMesh."
+                    : $"Enemy spawn position {position} is not on the NavMesh.",
+                this);
             return null;
         }
 
+        Vector3 spawnPosition = isBoss ? position : sampledPosition;
         GameObject enemy = Instantiate(prefab, spawnPosition, Quaternion.identity);
         EnemyHealth health = enemy.GetComponent<EnemyHealth>();
         if (health == null)
@@ -401,14 +427,17 @@ public class EndlessRoundManager : MonoBehaviour
         playerHealth.transform.position = destination;
     }
 
-    private static bool TrySampleWalkablePosition(Vector3 position, out Vector3 sampledPosition)
+    private static bool TrySampleWalkablePosition(
+        Vector3 position,
+        out Vector3 sampledPosition,
+        float maxDistance = 1.5f)
     {
         int notWalkableArea = NavMesh.GetAreaFromName("Not Walkable");
         int areaMask = notWalkableArea >= 0
             ? NavMesh.AllAreas & ~(1 << notWalkableArea)
             : NavMesh.AllAreas;
 
-        if (NavMesh.SamplePosition(position, out NavMeshHit hit, 1.5f, areaMask))
+        if (NavMesh.SamplePosition(position, out NavMeshHit hit, maxDistance, areaMask))
         {
             sampledPosition = hit.position;
             return true;
