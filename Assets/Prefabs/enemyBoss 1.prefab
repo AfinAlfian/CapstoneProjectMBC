@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7841983368869240860}
   - component: {fileID: 1650290441652876302}
   - component: {fileID: 7731522410313917924}
+  - component: {fileID: 2241614080175253172}
   m_Layer: 0
   m_Name: enemyBoss 1
   m_TagString: Untagged
@@ -87,8 +88,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.9528302, g: 0.8898607, b: 0.0764062, a: 1}
+  m_Sprite: {fileID: 2128801089, guid: 7045b94d003fc6a4fbe073c7dcf5ecc6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -163,7 +164,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 6.0833335, y: 6.0833335}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -201,7 +202,7 @@ MonoBehaviour:
   isBoss: 1
   scoreValue: 100
   destroyOnDeath: 1
-  deathDestroyDelay: 0
+  deathDestroyDelay: 0.65
   disableCollidersOnDeath: 1
   OnTakeDamage:
     m_PersistentCalls:
@@ -228,6 +229,7 @@ MonoBehaviour:
   playerTag: Player
   targetSearchInterval: 0.5
   moveSpeed: 3
+  runAnimationSpeedThreshold: 3.5
   navMeshAgentRadius: 0.3
   navMeshAgentAcceleration: 20
   navMeshSampleDistance: 1.5
@@ -268,3 +270,25 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!95 &2241614080175253172
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5460900176454401964}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4d050ad66d1b1a4449801080e7d61600, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

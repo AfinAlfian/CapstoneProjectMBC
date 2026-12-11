@@ -55,7 +55,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -69,7 +69,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 24
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -95,7 +95,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -133,155 +133,155 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: transform_0
+      name: Transform_0
       rect:
         serializedVersion: 2
-        x: 45
-        y: 62
-        width: 45
-        height: 13
+        x: 0
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a283caba8730645b0800000000000000
-      internalID: -5384612487663699926
+      spriteID: f6c64369baba4f54e8bc9c48e31017e3
+      internalID: -515823344
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: transform_1
+      name: Transform_1
       rect:
         serializedVersion: 2
-        x: 192
-        y: 62
-        width: 45
-        height: 18
+        x: 146
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5cd55bf25faf8fc90800000000000000
-      internalID: -7135677678594204219
+      spriteID: 9367d5c04e735514cb8309f50671b0f7
+      internalID: -1160369123
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: transform_2
+      name: Transform_2
       rect:
         serializedVersion: 2
-        x: 338
-        y: 62
-        width: 47
-        height: 24
+        x: 292
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 49e77c4d4a1920750800000000000000
-      internalID: 6269733768383659668
+      spriteID: 174db25a537c11f449d149bb7d842d65
+      internalID: -1408432357
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: transform_3
+      name: Transform_3
       rect:
         serializedVersion: 2
-        x: 486
-        y: 62
-        width: 46
-        height: 28
+        x: 438
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 32baa71eb1627c7b0800000000000000
-      internalID: -5204148943214433501
+      spriteID: 0c10e5fb4db3abd4388cefaa9b5621f9
+      internalID: 947959010
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: transform_4
+      name: Transform_4
       rect:
         serializedVersion: 2
-        x: 634
-        y: 62
-        width: 43
-        height: 30
+        x: 584
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c52a60f1de5efb6f0800000000000000
-      internalID: -666561413237005732
+      spriteID: 17117968bc9780249bcd75b503eb116d
+      internalID: -476315477
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: transform_5
+      name: Transform_5
       rect:
         serializedVersion: 2
-        x: 784
-        y: 62
-        width: 39
-        height: 30
+        x: 730
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e31b287d970838160800000000000000
-      internalID: 7026601104423170366
+      spriteID: 490a09be7bfb61a4497a596586572572
+      internalID: 723422287
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: transform_6
+      name: Transform_6
       rect:
         serializedVersion: 2
-        x: 930
-        y: 62
-        width: 40
-        height: 29
+        x: 876
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8f4c75674af4a42f0800000000000000
-      internalID: -987889600475708168
+      spriteID: 0bd6562be29e6e44baf0c50a3c77c345
+      internalID: -680477366
       vertices: []
       indices: 
       edges: []
@@ -290,7 +290,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 8839fab282a46d74f84b12487ee1e1a1
     internalID: 0
     vertices: []
     indices: 
@@ -300,6 +300,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Transform_0: -515823344
+      Transform_1: -1160369123
+      Transform_2: -1408432357
+      Transform_3: 947959010
+      Transform_4: -476315477
+      Transform_5: 723422287
+      Transform_6: -680477366
       transform_0: -5384612487663699926
       transform_1: -7135677678594204219
       transform_2: 6269733768383659668

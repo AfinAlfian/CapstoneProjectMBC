@@ -134,6 +134,9 @@ public class EnemyBossNecromancerAttack : EnemyAttackBase
         if (summonCastPause > 0f)
             movement.SetMovementPaused(true);
 
+        if (animator != null)
+            animator.SetTrigger("Attack2");
+
         OnSummonCast?.Invoke();
 
         if (summonCastPause > 0f)

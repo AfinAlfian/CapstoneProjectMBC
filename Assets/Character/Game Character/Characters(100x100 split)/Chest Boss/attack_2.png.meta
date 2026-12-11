@@ -73,7 +73,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -87,7 +87,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 24
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -113,7 +113,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -151,287 +151,287 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: attack_2_0
+      name: Attack2_0
       rect:
         serializedVersion: 2
-        x: 55
-        y: 62
-        width: 44
-        height: 32
+        x: 0
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4a775c1e29cc8fe80800000000000000
-      internalID: -8144534994874435676
+      spriteID: 9288c2f9e94739947985329a673d1419
+      internalID: 941811918
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_1
+      name: Attack2_1
       rect:
         serializedVersion: 2
-        x: 200
-        y: 62
-        width: 36
-        height: 31
+        x: 146
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 809b5044db78b5bd0800000000000000
-      internalID: -2640367509562869496
+      spriteID: c007e64918065d54ba509f5eab8ba634
+      internalID: 672186000
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_2
+      name: Attack2_2
       rect:
         serializedVersion: 2
-        x: 345
-        y: 62
-        width: 31
-        height: 29
+        x: 292
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 808fd7ae4348fa6d0800000000000000
-      internalID: -2977015465861318648
+      spriteID: 294f58735a813c04c8319ce4d43f6d7e
+      internalID: -663481714
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_3
+      name: Attack2_3
       rect:
         serializedVersion: 2
-        x: 489
-        y: 62
-        width: 31
-        height: 29
+        x: 438
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 83501d075964ca890800000000000000
-      internalID: -7445498476293454536
+      spriteID: df1535b0866d48b4d94552cff750968b
+      internalID: 307009439
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_4
+      name: Attack2_4
       rect:
         serializedVersion: 2
-        x: 627
-        y: 62
-        width: 41
-        height: 29
+        x: 584
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e7ed3c327053a5350800000000000000
-      internalID: 6006171357833059966
+      spriteID: e902f9a534ddadf46a1ba00d9b9991a0
+      internalID: -1100438206
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_5
+      name: Attack2_5
       rect:
         serializedVersion: 2
-        x: 764
-        y: 62
-        width: 50
-        height: 29
+        x: 730
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e655a06a68f9915e0800000000000000
-      internalID: -1938342763946158738
+      spriteID: 8bdd4ae548237c748ac029a616e996db
+      internalID: -1034521643
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_6
+      name: Attack2_6
       rect:
         serializedVersion: 2
-        x: 907
-        y: 62
-        width: 53
-        height: 29
+        x: 876
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6605b837d26384fe0800000000000000
-      internalID: -1204653331481669530
+      spriteID: d95d5d863514e7e41a018ca380f0aa5f
+      internalID: -831210961
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_7
+      name: Attack2_7
       rect:
         serializedVersion: 2
-        x: 1058
-        y: 62
-        width: 49
-        height: 28
+        x: 1022
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 14fc2aba65c99a790800000000000000
-      internalID: -7518306206857638079
+      spriteID: b1d528fab9807104bb63bd2d20bdf204
+      internalID: -1743240959
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_8
+      name: Attack2_8
       rect:
         serializedVersion: 2
-        x: 1236
-        y: 62
-        width: 47
-        height: 30
+        x: 1168
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0033bebe78373e6b0800000000000000
-      internalID: -5268240111477509376
+      spriteID: b4919f4f1dc0eec42a484d3db1778cf4
+      internalID: -825667761
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_9
+      name: Attack2_9
       rect:
         serializedVersion: 2
-        x: 1382
-        y: 62
-        width: 78
-        height: 31
+        x: 1314
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: eb0ec56d08ded0350800000000000000
-      internalID: 5984700617453265086
+      spriteID: 8a1128865ec0fd544bc9f6d240424498
+      internalID: 102260509
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_10
+      name: Attack2_10
       rect:
         serializedVersion: 2
-        x: 1528
-        y: 62
-        width: 63
-        height: 31
+        x: 1460
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8e38133a09769a480800000000000000
-      internalID: -8887458518728080408
+      spriteID: 5536b328ef6de0d4688a8a23f8d9e93a
+      internalID: -2143070930
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_11
+      name: Attack2_11
       rect:
         serializedVersion: 2
-        x: 1674
-        y: 62
-        width: 45
-        height: 31
+        x: 1606
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 472d079a7d15f1830800000000000000
-      internalID: 4044040977104556660
+      spriteID: bdf1c5abbc6a541479aee0d91e3ece1d
+      internalID: -1829950250
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: attack_2_12
+      name: Attack2_12
       rect:
         serializedVersion: 2
-        x: 1816
-        y: 62
-        width: 48
-        height: 31
+        x: 1752
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: abef920e62484cc40800000000000000
-      internalID: 5531691544822283962
+      spriteID: 2095830f6134df346bc345b775fd3899
+      internalID: 1220846965
       vertices: []
       indices: 
       edges: []
@@ -440,7 +440,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ce40346d658d3ab44a7479bee3b58cea
     internalID: 0
     vertices: []
     indices: 
@@ -450,6 +450,19 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Attack2_0: 941811918
+      Attack2_1: 672186000
+      Attack2_10: -2143070930
+      Attack2_11: -1829950250
+      Attack2_12: 1220846965
+      Attack2_2: -663481714
+      Attack2_3: 307009439
+      Attack2_4: -1100438206
+      Attack2_5: -1034521643
+      Attack2_6: -831210961
+      Attack2_7: -1743240959
+      Attack2_8: -825667761
+      Attack2_9: 102260509
       attack_2_0: -8144534994874435676
       attack_2_1: -2640367509562869496
       attack_2_10: -8887458518728080408

@@ -43,7 +43,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -57,7 +57,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 55
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -83,7 +83,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,67 +121,67 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Take hit_0
+      name: TakeHit_0
       rect:
         serializedVersion: 2
-        x: 105
-        y: 82
-        width: 47
-        height: 89
+        x: 0
+        y: 0
+        width: 250
+        height: 250
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 89efc61c4b4678e40800000000000000
-      internalID: 5658602184316354200
+      spriteID: a9cf018e5e0f1c5458e289a8a7d55646
+      internalID: 246151436
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Take hit_1
+      name: TakeHit_1
       rect:
         serializedVersion: 2
-        x: 357
-        y: 82
-        width: 36
-        height: 88
+        x: 250
+        y: 0
+        width: 250
+        height: 250
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1ea071c68b36edf40800000000000000
-      internalID: 5755147017564654305
+      spriteID: e5b26b913af5bca4dbfcbe27349da0b3
+      internalID: -548351441
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Take hit_2
+      name: TakeHit_2
       rect:
         serializedVersion: 2
-        x: 607
-        y: 82
-        width: 37
-        height: 82
+        x: 500
+        y: 0
+        width: 250
+        height: 250
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ef5cfba3cd4e5a500800000000000000
-      internalID: 406982975876482558
+      spriteID: f7f568d640e202140ad86c05d0cf9f2b
+      internalID: 518857250
       vertices: []
       indices: 
       edges: []
@@ -190,7 +190,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 13ce771e25068284d89d5694e3febf2a
     internalID: 0
     vertices: []
     indices: 
@@ -203,6 +203,9 @@ TextureImporter:
       Take hit_0: 5658602184316354200
       Take hit_1: 5755147017564654305
       Take hit_2: 406982975876482558
+      TakeHit_0: 246151436
+      TakeHit_1: -548351441
+      TakeHit_2: 518857250
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
