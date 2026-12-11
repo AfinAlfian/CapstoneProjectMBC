@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SoundManager : MonoBehaviour
@@ -11,17 +12,46 @@ public class SoundManager : MonoBehaviour
 
     [Header("BGM")]
     public AudioSource bgmSource;
+    public AudioClip menuBgm;
+    public AudioClip gameBgm;
+    public AudioClip bossBgm;
     public AudioClip bgmMusic;
 
-    void Awake()
+    private readonly HashSet<EnemyHealth> activeBosses = new HashSet<EnemyHealth>();
+
+    private void Awake()
     {
         if (instance == null)
             instance = this;
+
+        if (bgmSource != null)
+        {
+            bgmSource.playOnAwake = false;
+            bgmSource.loop = true;
+            bgmSource.spatialBlend = 0f;
+        }
     }
 
-    void Start()
+    private void OnEnable()
     {
-        PlayBGM();
+        EnemyHealth.OnAnyEnemySpawned += HandleEnemySpawned;
+        EnemyHealth.OnAnyEnemyDied += HandleEnemyDied;
+    }
+
+    private void OnDisable()
+    {
+        EnemyHealth.OnAnyEnemySpawned -= HandleEnemySpawned;
+        EnemyHealth.OnAnyEnemyDied -= HandleEnemyDied;
+        activeBosses.Clear();
+
+        if (instance == this)
+            instance = null;
+    }
+
+    private void Start()
+    {
+        if (FindFirstObjectByType<UIManager>() == null)
+            PlayGameBGM();
     }
 
     public void PlaySound(AudioClip clip)
@@ -31,14 +61,65 @@ public class SoundManager : MonoBehaviour
             sfxSource.PlayOneShot(clip);
         }
     }
+
     public void PlayBGM()
     {
-        if (bgmSource != null && bgmMusic != null)
+        PlayBGM(gameBgm != null ? gameBgm : bgmMusic);
+    }
+
+    public void PlayMenuBGM()
+    {
+        PlayBGM(menuBgm);
+    }
+
+    public void PlayGameBGM()
+    {
+        PlayBGM(gameBgm);
+    }
+
+    public void PlayBossBGM()
+    {
+        PlayBGM(bossBgm);
+    }
+
+    private void PlayBGM(AudioClip clip)
+    {
+        if (bgmSource == null)
         {
-            bgmSource.clip = bgmMusic;
-            bgmSource.loop = true;
-            bgmSource.Play();
+            Debug.LogError("SoundManager requires a BGM AudioSource.", this);
+            return;
         }
+
+        if (clip == null)
+        {
+            Debug.LogError("The requested BGM clip is not assigned.", this);
+            return;
+        }
+
+        if (bgmSource.clip == clip && bgmSource.isPlaying)
+            return;
+
+        bgmSource.clip = clip;
+        bgmSource.Play();
+    }
+
+    private void HandleEnemySpawned(EnemyHealth enemy)
+    {
+        if (enemy == null || !enemy.isBoss || enemy.IsDead)
+            return;
+
+        activeBosses.Add(enemy);
+        PlayBossBGM();
+    }
+
+    private void HandleEnemyDied(EnemyHealth enemy)
+    {
+        if (enemy == null || !enemy.isBoss)
+            return;
+
+        activeBosses.Remove(enemy);
+        if (activeBosses.Count == 0)
+            PlayGameBGM();
     }
 
     public void StopBGM()

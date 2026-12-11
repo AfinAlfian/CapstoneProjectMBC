@@ -89,6 +89,8 @@ public class UIManager : MonoBehaviour
         SetExitHUDButtonActive(false);
         SetPanelActive(mainMenuPanel, true);
         Time.timeScale = 0f;
+        if (SoundManager.instance != null)
+            SoundManager.instance.PlayMenuBGM();
     }
 
     public void ShowHUD()
@@ -99,6 +101,8 @@ public class UIManager : MonoBehaviour
         SetPanelActive(hudPanel, true);
         SetExitHUDButtonActive(true);
         Time.timeScale = 1f;
+        if (SoundManager.instance != null)
+            SoundManager.instance.PlayGameBGM();
         OnGameStarted?.Invoke();
     }
 
@@ -118,6 +122,8 @@ public class UIManager : MonoBehaviour
             finalScoreText.text = "SCORE : " + finalScore;
 
         Time.timeScale = 0f;
+        if (SoundManager.instance != null)
+            SoundManager.instance.PlayMenuBGM();
         OnGameOverShown?.Invoke();
     }
 

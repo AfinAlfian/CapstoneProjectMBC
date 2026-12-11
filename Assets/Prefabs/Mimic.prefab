@@ -15,11 +15,10 @@ GameObject:
   - component: {fileID: 309395027688886945}
   - component: {fileID: 7841983368869240860}
   - component: {fileID: 1650290441652876302}
-  - component: {fileID: -3971176657740945870}
   - component: {fileID: 7731522410313917924}
-  - component: {fileID: 2687910621706143238}
+  - component: {fileID: 2241614080175253172}
   m_Layer: 0
-  m_Name: enemyBoss 2
+  m_Name: Mimic
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -89,7 +88,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4723107735738678597, guid: e4cc2f553d8350d48bbdfa8053298b72, type: 3}
+  m_Sprite: {fileID: 2128801089, guid: 7045b94d003fc6a4fbe073c7dcf5ecc6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -165,7 +164,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.5454545, y: 4.5454545}
+    oldSize: {x: 6.0833335, y: 6.0833335}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -203,7 +202,7 @@ MonoBehaviour:
   isBoss: 1
   scoreValue: 100
   destroyOnDeath: 1
-  deathDestroyDelay: 0.75
+  deathDestroyDelay: 0.65
   disableCollidersOnDeath: 1
   OnTakeDamage:
     m_PersistentCalls:
@@ -249,49 +248,6 @@ MonoBehaviour:
   OnMovingChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &-3971176657740945870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5460900176454401964}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca18fc10da320264baf8cadeb2820708, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBossNecromancerAttack
-  OnAttack:
-    m_PersistentCalls:
-      m_Calls: []
-  darkOrbPrefab: {fileID: 7006649777443994656, guid: 4694519f3c339ee428229dc000cc2236, type: 3}
-  firePoint: {fileID: 0}
-  attackRange: 11
-  orbCooldown: 2.2
-  orbSpeed: 4.5
-  orbDamage: 2
-  orbLifetime: 5
-  meleeEnemyPrefab: {fileID: 5363098479918757738, guid: a6584e254a03ada42bc854dee8d38141, type: 3}
-  rangedEnemyPrefab: {fileID: 1891651004919651908, guid: c87709ca81aad6e488555319845446a6, type: 3}
-  summonCooldown: 6
-  initialSummonDelay: 3
-  summonsPerCast: 1
-  maxSummonedMinions: 4
-  minSummonOffset: 1.5
-  maxSummonOffset: 2.8
-  summonCastPause: 0.35
-  safeDistance: 5
-  syncDistancesToMovement: 1
-  preferredStopRangeRatio: 0.85
-  OnDarkOrbFired:
-    m_PersistentCalls:
-      m_Calls: []
-  OnSummonCast:
-    m_PersistentCalls:
-      m_Calls: []
-  OnMinionSummoned:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!195 &7731522410313917924
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -314,7 +270,7 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!95 &2687910621706143238
+--- !u!95 &2241614080175253172
 Animator:
   serializedVersion: 7
   m_ObjectHideFlags: 0
@@ -324,7 +280,7 @@ Animator:
   m_GameObject: {fileID: 5460900176454401964}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d2ca5dcefb81c624a872ac5fea256131, type: 2}
+  m_Controller: {fileID: 9100000, guid: 4d050ad66d1b1a4449801080e7d61600, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

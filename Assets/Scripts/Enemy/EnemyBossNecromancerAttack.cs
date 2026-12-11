@@ -84,7 +84,15 @@ public class EnemyBossNecromancerAttack : EnemyAttackBase
         if (isSummoning || !CanAct())
             return;
 
-        // Prioritas 1: Summon skill jika cooldown siap dan jumlah minion hidup di bawah batas
+        // Prioritaskan proyektil agar summon berulang tidak menahan serangan jarak jauh.
+        if (darkOrbPrefab != null && Time.time >= nextOrbTime && movement.DistanceToTarget <= attackRange)
+        {
+            FireDarkOrb();
+            nextOrbTime = Time.time + orbCooldown;
+            return;
+        }
+
+        // Summon minion hanya jika slot tersedia dan cooldown summon siap.
         if (HasAnyMinionPrefab() && Time.time >= nextSummonTime)
         {
             CleanupDeadMinions();
@@ -93,13 +101,6 @@ public class EnemyBossNecromancerAttack : EnemyAttackBase
                 StartCoroutine(PerformSummonRoutine());
                 return;
             }
-        }
-
-        // Prioritas 2: Default Attack menembakkan Dark Orb ke arah Player
-        if (darkOrbPrefab != null && Time.time >= nextOrbTime && movement.DistanceToTarget <= attackRange)
-        {
-            FireDarkOrb();
-            nextOrbTime = Time.time + orbCooldown;
         }
     }
 

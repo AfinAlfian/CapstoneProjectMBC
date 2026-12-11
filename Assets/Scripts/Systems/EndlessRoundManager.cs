@@ -39,6 +39,7 @@ public class EndlessRoundManager : MonoBehaviour
     private Coroutine startupRoutine;
     private Coroutine bossTransitionRoutine;
     private int currentRegularRound = 1;
+    private int currentRound = 1;
     private int difficultyCycle;
     private bool startRequested;
     private bool runActive;
@@ -46,7 +47,7 @@ public class EndlessRoundManager : MonoBehaviour
     private bool bossRoundActive;
 
     public int CurrentCycle => difficultyCycle + 1;
-    public int CurrentRound => bossRoundActive ? regularRoundsPerCycle + 1 : currentRegularRound;
+    public int CurrentRound => currentRound;
     public bool IsRunActive => runActive;
 
     private void Awake()
@@ -136,6 +137,7 @@ public class EndlessRoundManager : MonoBehaviour
 
         difficultyCycle = 0;
         currentRegularRound = 1;
+        currentRound = 1;
         runActive = true;
         startupRoutine = null;
         MovePlayerTo(leftPlayerPosition);
@@ -164,7 +166,7 @@ public class EndlessRoundManager : MonoBehaviour
         waitingForPowerUp = false;
         activeRegularEnemies.Clear();
         if (uiManager != null)
-            uiManager.UpdateRound(currentRegularRound);
+            uiManager.UpdateRound(currentRound);
 
         if (regularSpawnPoints == null || regularSpawnPoints.Length == 0)
         {
@@ -217,10 +219,12 @@ public class EndlessRoundManager : MonoBehaviour
         if (currentRegularRound < regularRoundsPerCycle)
         {
             currentRegularRound++;
+            currentRound++;
             SpawnRegularRound();
         }
         else
         {
+            currentRound++;
             SpawnBossRound();
         }
     }
@@ -232,7 +236,7 @@ public class EndlessRoundManager : MonoBehaviour
 
         bossRoundActive = true;
         if (uiManager != null)
-            uiManager.UpdateRound(regularRoundsPerCycle + 1);
+            uiManager.UpdateRound(currentRound);
         MovePlayerTo(bossPlayerPosition);
 
         GameObject prefab = PickRandomPrefab(bossPrefabs);
@@ -348,6 +352,7 @@ public class EndlessRoundManager : MonoBehaviour
 
         difficultyCycle++;
         currentRegularRound = 1;
+        currentRound++;
         bossRoundActive = false;
         MovePlayerTo(leftPlayerPosition);
         SpawnRegularRound();

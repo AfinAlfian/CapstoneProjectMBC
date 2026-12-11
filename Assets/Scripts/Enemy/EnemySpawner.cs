@@ -145,7 +145,10 @@ public class EnemySpawner : MonoBehaviour
 
         EnemyHealth bossHealth = spawnedBoss.GetComponent<EnemyHealth>();
         if (bossHealth != null)
+        {
+            bossHealth.isBoss = true;
             bossHealth.OnDeath.AddListener(HandleBossDeath);
+        }
         else
             Debug.LogWarning("The boss prefab should have an EnemyHealth component to track its defeat.", spawnedBoss);
 

@@ -8,6 +8,8 @@ public class EnemyProjectile : MonoBehaviour
     [Min(1)] public int damage = 1;
     [Min(0.05f)] public float lifetime = 3f;
     public bool ignoreOtherEnemies = true;
+    [Tooltip("Jika aktif, proyektil melewati objek pada layer Wall.")]
+    public bool pierceWalls;
 
     [Header("Events (VFX / SFX Hooks)")]
     public UnityEvent OnHitPlayer;
@@ -16,11 +18,13 @@ public class EnemyProjectile : MonoBehaviour
     private Rigidbody2D rb;
     private GameObject owner;
     private bool hasHit;
+    private int wallLayer = -1;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
+        wallLayer = LayerMask.NameToLayer("Wall");
     }
 
     public void Launch(Vector2 direction, float speed, int projectileDamage, float projectileLifetime, GameObject projectileOwner = null)
@@ -80,6 +84,10 @@ public class EnemyProjectile : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+
+        if (pierceWalls && wallLayer >= 0 &&
+            (hitCollider.gameObject.layer == wallLayer || hitObject.layer == wallLayer))
+            return;
 
         hasHit = true;
         OnHitObstacle?.Invoke();
