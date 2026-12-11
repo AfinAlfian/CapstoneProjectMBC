@@ -52,7 +52,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -66,7 +66,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 24
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -92,7 +92,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -130,133 +130,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: opening_0
+      name: Opening_0
       rect:
         serializedVersion: 2
-        x: 55
-        y: 62
-        width: 37
-        height: 18
+        x: 0
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8d919c07f17c5d7a0800000000000000
-      internalID: -6352952761486075432
+      spriteID: e94cb1981ffc9db4c933f75501d2cc5d
+      internalID: 1728027963
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: opening_1
+      name: Opening_1
       rect:
         serializedVersion: 2
-        x: 202
-        y: 62
-        width: 35
-        height: 19
+        x: 146
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f71e83dc00cc727e0800000000000000
-      internalID: -1790238023041359489
+      spriteID: 809d4221bebb0a24b8766ef69d31cec3
+      internalID: 1084366693
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: opening_2
+      name: Opening_2
       rect:
         serializedVersion: 2
-        x: 347
-        y: 62
-        width: 32
-        height: 34
+        x: 292
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9e1ff0aefe338e550800000000000000
-      internalID: 6190254793337860585
+      spriteID: 5789d1d79c9e7894cb6d1caf69ca3910
+      internalID: -137785342
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: opening_3
+      name: Opening_3
       rect:
         serializedVersion: 2
-        x: 492
-        y: 62
-        width: 34
-        height: 32
+        x: 438
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 815b9c0e701ba46c0800000000000000
-      internalID: -4158316658529028840
+      spriteID: 4211b8501a885d542a3b753fda72476b
+      internalID: -38627686
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: opening_4
+      name: Opening_4
       rect:
         serializedVersion: 2
-        x: 633
-        y: 62
-        width: 40
-        height: 21
+        x: 584
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5682f4f1f2fe19750800000000000000
-      internalID: 6310087538590558309
+      spriteID: 5779faa3da0b10c40874b17eef1c750c
+      internalID: 903349570
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: opening_5
+      name: Opening_5
       rect:
         serializedVersion: 2
-        x: 775
-        y: 62
-        width: 45
-        height: 13
+        x: 730
+        y: 0
+        width: 146
+        height: 146
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8884c4aeee8994fa0800000000000000
-      internalID: -5815949291871778680
+      spriteID: f202269f6e446764db118cdf2b86786f
+      internalID: 1464992510
       vertices: []
       indices: 
       edges: []
@@ -265,7 +265,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 730e059ac62451d4e9e8f0d3aa24672e
     internalID: 0
     vertices: []
     indices: 
@@ -275,6 +275,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Opening_0: 1728027963
+      Opening_1: 1084366693
+      Opening_2: -137785342
+      Opening_3: -38627686
+      Opening_4: 903349570
+      Opening_5: 1464992510
       opening_0: -6352952761486075432
       opening_1: -1790238023041359489
       opening_2: 6190254793337860585
