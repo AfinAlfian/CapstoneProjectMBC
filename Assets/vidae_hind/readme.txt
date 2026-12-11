@@ -1,0 +1,2 @@
+﻿The original letterforms of these fonts were designed by Zoey Vinae, for use in ClassiCube (primarily the Not Awesome 2 server there). I added most accents and some characters which she had not designed at first.
+You're free to use for whatever. Do consider crediting if you end up using the fonts.
