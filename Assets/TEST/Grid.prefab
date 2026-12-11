@@ -69324,6 +69324,9 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 24
     m_Data: {fileID: 11400000, guid: 3551dd331618bf44f974766d914ed014, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: 5dca3c673dde2af48b1ead285404ed60, type: 2}
   m_TileSpriteArray:
   - serializedVersion: 2
     m_RefCount: 72
@@ -69382,6 +69385,9 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 24
     m_Data: {fileID: 266960307, guid: 0d0b3bdeb7e51684fa58d2bb07f1e6f7, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: -413302998, guid: 7161571245d18aa43a74ce5e54572c9a, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 230
@@ -69409,8 +69415,8 @@ Tilemap:
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Origin: {x: -12, y: -11, z: 0}
-  m_Size: {x: 103, y: 22, z: 1}
+  m_Origin: {x: -36, y: -11, z: 0}
+  m_Size: {x: 127, y: 45, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:

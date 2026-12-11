@@ -9,11 +9,13 @@ public abstract class EnemyAttackBase : MonoBehaviour
 
     protected EnemyMovement movement;
     protected EnemyHealth health;
+    protected Animator animator;
 
     protected virtual void Awake()
     {
         movement = GetComponent<EnemyMovement>();
         health = GetComponent<EnemyHealth>();
+        animator = GetComponent<Animator>();
     }
 
     protected bool CanAct()
@@ -26,6 +28,9 @@ public abstract class EnemyAttackBase : MonoBehaviour
 
     protected void NotifyAttack()
     {
+        if (animator != null)
+            animator.SetTrigger("Attack");
+
         OnAttack?.Invoke();
         OnAttackHook();
     }

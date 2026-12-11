@@ -242,7 +242,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 123
   obstacleLookAhead: 0.8
-  flipXToFaceTarget: 0
+  flipXToFaceTarget: 1
   OnMovingChanged:
     m_PersistentCalls:
       m_Calls: []

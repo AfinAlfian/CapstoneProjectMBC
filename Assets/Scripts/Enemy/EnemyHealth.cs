@@ -31,6 +31,7 @@ public class EnemyHealth : MonoBehaviour
     private int currentHealth;
     private bool isDead;
     private float invincibleUntil;
+    private Animator animator;
 
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
@@ -40,6 +41,7 @@ public class EnemyHealth : MonoBehaviour
     protected virtual void Awake()
     {
         currentHealth = maxHealth;
+        animator = GetComponent<Animator>();
     }
 
     protected virtual void Start()
@@ -69,6 +71,8 @@ public class EnemyHealth : MonoBehaviour
 
         if (currentHealth <= 0)
             Die();
+        else if (animator != null)
+            animator.SetTrigger("Hit");
     }
 
     public void Heal(int amount)
@@ -111,6 +115,9 @@ public class EnemyHealth : MonoBehaviour
             return;
 
         isDead = true;
+
+        if (animator != null)
+            animator.SetTrigger("Die");
 
         if (disableCollidersOnDeath)
         {

@@ -13,6 +13,7 @@ public class EnemyMovement : MonoBehaviour
 
     [Header("Movement Settings")]
     [Min(0f)] public float moveSpeed = 3f;
+    [Min(0.1f)] public float runAnimationSpeedThreshold = 3.5f;
     [Min(0.01f)] public float navMeshAgentRadius = 0.3f;
     [Min(0.1f)] public float navMeshAgentAcceleration = 20f;
     [Min(0.1f)] public float navMeshSampleDistance = 1.5f;
@@ -32,8 +33,8 @@ public class EnemyMovement : MonoBehaviour
     [Min(0f)] public float obstacleLookAhead = 0.8f;
 
     [Header("Visual Facing (Optional)")]
-    [Tooltip("Flip localScale.x mengikuti arah horizontal target (cocok untuk sprite 2D).")]
-    public bool flipXToFaceTarget = false;
+    [Tooltip("Flip localScale.x mengikuti arah gerakan horizontal (cocok untuk sprite 2D).")]
+    public bool flipXToFaceTarget = true;
 
     [Header("Events (Animator / VFX / SFX Hooks)")]
     public UnityEvent<bool> OnMovingChanged;
@@ -41,6 +42,7 @@ public class EnemyMovement : MonoBehaviour
     private Rigidbody2D rb;
     private NavMeshAgent navMeshAgent;
     private EnemyHealth health;
+    private Animator animator;
     private Transform target;
     private float nextSearchTime;
     private readonly RaycastHit2D[] obstacleHits = new RaycastHit2D[16];
@@ -94,6 +96,7 @@ public class EnemyMovement : MonoBehaviour
 
         ConfigureNavMeshAgent();
         health = GetComponent<EnemyHealth>();
+        animator = GetComponent<Animator>();
     }
 
     protected virtual void OnEnable()
@@ -118,8 +121,8 @@ public class EnemyMovement : MonoBehaviour
             nextSearchTime = Time.time + targetSearchInterval;
         }
 
-        if (flipXToFaceTarget && HasTarget)
-            UpdateFacingX(DirectionToTarget.x);
+        if (flipXToFaceTarget && IsMoving)
+            UpdateFacingX(CurrentVelocity.x);
     }
 
     protected virtual void FixedUpdate()
@@ -294,6 +297,14 @@ public class EnemyMovement : MonoBehaviour
     private void UpdateMovingState(Vector2 velocity)
     {
         bool movingNow = velocity.sqrMagnitude > 0.001f;
+        bool runningNow = movingNow && velocity.magnitude >= runAnimationSpeedThreshold;
+        if (animator != null)
+        {
+            animator.SetFloat("Speed", moveSpeed > 0f ? velocity.magnitude / moveSpeed : 0f);
+            animator.SetBool("IsWalking", movingNow && !runningNow);
+            animator.SetBool("IsRunning", runningNow);
+        }
+
         if (movingNow != wasMoving)
         {
             wasMoving = movingNow;

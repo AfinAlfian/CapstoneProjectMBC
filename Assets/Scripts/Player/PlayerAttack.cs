@@ -13,6 +13,7 @@ public class PlayerAttack : MonoBehaviour
     public UnityEvent OnParrySucceeded = new UnityEvent();
 
     private Camera aimCamera;
+    private Animator anim;
     private float nextAttackTime;
     private float parryWindowEndTime;
     private bool hasParriedDuringWindow;
@@ -23,6 +24,7 @@ public class PlayerAttack : MonoBehaviour
     private void Start()
     {
         aimCamera = Camera.main;
+        anim = GetComponent<Animator>();
         if (aimCamera == null)
         {
             Debug.LogError("PlayerAttack requires a camera tagged MainCamera.", this);
@@ -41,6 +43,8 @@ public class PlayerAttack : MonoBehaviour
 
         parryWindowEndTime = Time.time + Mathf.Max(0f, parryWindow);
         hasParriedDuringWindow = false;
+        if (anim != null)
+            anim.SetTrigger("Attack");
         PerformMeleeAttack(direction);
         nextAttackTime = Time.time + GetAttackInterval();
     }

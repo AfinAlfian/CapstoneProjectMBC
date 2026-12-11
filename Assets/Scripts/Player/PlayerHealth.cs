@@ -59,9 +59,6 @@ public class PlayerHealth : MonoBehaviour
 
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
-        if (anim != null)
-            anim.SetTrigger("Hit");
-
         if (SoundManager.instance != null)
             SoundManager.instance.PlaySound(SoundManager.instance.hitSound);
 
@@ -71,6 +68,8 @@ public class PlayerHealth : MonoBehaviour
         }
         else
         {
+            if (anim != null)
+                anim.SetTrigger("Hit");
             StartCoroutine(Invincible());
         }
     }
